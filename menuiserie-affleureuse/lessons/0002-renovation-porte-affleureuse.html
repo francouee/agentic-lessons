@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leçon #0002 — Rénovation de Porte & Usinage de Paumelles</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Mermaid.js -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'base',
+      themeVariables: {
+        primaryColor: '#abdbed',
+        primaryTextColor: '#173b64',
+        primaryBorderColor: '#3174af',
+        lineColor: '#3174af',
+        secondaryColor: '#ade8eb',
+        tertiaryColor: '#ffffff'
+      }
+    });
+  </script>
+  <!-- MathJax -->
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+  <style>
+    :root {
+      --deep-sea: #173b64;
+      --blue: #3174af;
+      --mist: #abdbed;
+      --electric-wind: #ade8eb;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #1e293b;
+      background-color: #f8fafc;
+    }
+    .custom-shadow {
+      box-shadow: 0 4px 20px -2px rgba(23, 59, 100, 0.08), 0 2px 8px -1px rgba(23, 59, 100, 0.04);
+    }
+  </style>
+</head>
+<body class="p-4 md:p-8">
+
+  <div class="max-w-4xl mx-auto bg-white border border-slate-100 rounded-2xl custom-shadow overflow-hidden">
+    <!-- Header -->
+    <header class="p-6 md:p-8 text-white flex flex-col md:flex-row justify-between items-start md:items-center gap-4" style="background: linear-gradient(135deg, var(--deep-sea) 0%, var(--blue) 100%);">
+      <div>
+        <div class="flex items-center gap-2 mb-2">
+          <span class="px-2 py-1 text-xs font-semibold rounded uppercase tracking-wider text-slate-800" style="background-color: var(--electric-wind);">Leçon #0002</span>
+          <span class="text-xs opacity-75">Niveau : Tous niveaux</span>
+        </div>
+        <h1 class="text-3xl font-black tracking-tight">Rénovation de Porte : Décaper & Entailler</h1>
+        <p class="text-sm opacity-90 mt-1 max-w-xl">Comprendre pourquoi l'affleureuse est interdite pour le décapage, découvrir les vraies méthodes de nettoyage et maîtriser l'incrustation micrométrique de charnières.</p>
+      </div>
+      <div class="text-right">
+        <span class="text-xs bg-white/20 px-3 py-1.5 rounded-full font-mono font-semibold">Temps estimé : 2-3h</span>
+      </div>
+    </header>
+
+    <!-- Navigation / Context -->
+    <nav class="bg-slate-50 border-b border-slate-100 px-6 py-3 text-xs text-slate-500 flex justify-between items-center">
+      <div class="flex items-center gap-2">
+        <span>📍 Projet : Rénovation de Porte</span>
+        <span>•</span>
+        <a href="../reference/0001-vocabulaire-joints-affleureuse.html" target="_blank" rel="noopener" class="hover:underline text-slate-700 font-semibold" style="color: var(--blue);" title="Ouvrir le lexique dans un nouvel onglet">Consulter le Lexique Technique →</a>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="p-6 md:p-8 space-y-12">
+      
+      <!-- Section 1: Réponse technique à la question -->
+      <section class="space-y-4">
+        <h2 class="text-2xl font-black text-slate-900 border-b pb-2" style="border-color: var(--blue); color: var(--deep-sea);">
+          1. L'affleureuse pour retirer la peinture : Pourquoi c'est à proscrire absolument 🚨
+        </h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          La réponse technique est catégorique : <strong>Non, il ne faut jamais utiliser une affleureuse (ou une défonceuse) pour retirer de la peinture sur une porte.</strong> Bien que l'idée d'utiliser une fraise droite pour "raboter" la surface soit intuitive, la physique de l'usinage rapide rend cette méthode extrêmement dangereuse et inefficace.
+        </p>
+
+        <!-- Tableau d'explication physique -->
+        <div class="overflow-x-auto rounded-xl border border-slate-200 shadow-sm mt-4">
+          <table class="min-w-full divide-y divide-slate-200 text-sm">
+            <thead class="bg-slate-50">
+              <tr>
+                <th class="px-4 py-3 text-left font-bold text-slate-700 uppercase tracking-wider" style="background-color: var(--mist); color: var(--deep-sea);">Phénomène Physique</th>
+                <th class="px-4 py-3 text-left font-bold text-slate-700 uppercase tracking-wider" style="background-color: var(--mist); color: var(--deep-sea);">Conséquence Mécanique</th>
+                <th class="px-4 py-3 text-left font-bold text-slate-700 uppercase tracking-wider" style="background-color: var(--mist); color: var(--deep-sea);">Risque Matériel & Humain</th>
+              </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-slate-200">
+              <tr>
+                <td class="px-4 py-3.5 font-semibold text-slate-900">Vitesse de rotation extrême<br><span class="text-xs text-slate-500 font-normal">(25 000 à 30 000 tr/min)</span></td>
+                <td class="px-4 py-3.5 text-slate-600">Élévation instantanée de la température par friction thermique au point de contact.</td>
+                <td class="px-4 py-3.5 text-rose-600 font-semibold">La peinture fond, s'amalgame sur les carbures de la fraise (encrassement), brûle le bois et dégage des vapeurs hautement toxiques (plomb dans l'ancien).</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3.5 font-semibold text-slate-900">Hétérogénéité de surface<br><span class="text-xs text-slate-500 font-normal">(Épaisseurs de peinture variables, clous)</span></td>
+                <td class="px-4 py-3.5 text-slate-600">La fraise rencontre des variations brutales de résistance au cisaillement.</td>
+                <td class="px-4 py-3.5 text-rose-600 font-semibold">Risque majeur de "kickback" (recul violent). La machine s'échappe des mains, détruit la porte, et la fraise peut voler en éclats.</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3.5 font-semibold text-slate-900">Instabilité d'appui<br><span class="text-xs text-slate-500 font-normal">(Semelle étroite de l'affleureuse)</span></td>
+                <td class="px-4 py-3.5 text-slate-600">Impossibilité de maintenir une référence planaire parfaite sur une grande surface.</td>
+                <td class="px-4 py-3.5 text-rose-600 font-semibold">Gouges, creux profonds et vagues irrégulières creusés dans le panneau de la porte. Porte définitivement ruinée.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 2: Les vraies méthodes de décapage -->
+      <section class="space-y-4">
+        <h2 class="text-2xl font-black text-slate-900 border-b pb-2" style="border-color: var(--blue); color: var(--deep-sea);">
+          2. Comment décaper efficacement une peinture tenace ?
+        </h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Pour éliminer une peinture ancienne et épaisse sur une porte en bois, les outils ne s'emploient pas tous au même moment. La meilleure stratégie est de retirer d'abord le gros de la peinture sans attaquer le bois, puis d'utiliser les abrasifs seulement pour préparer la finition.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-sm">
+          <!-- Méthode Thermique -->
+          <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 flex flex-col justify-between">
+            <div>
+              <span class="text-2xl">🔥</span>
+              <h3 class="font-bold text-slate-900 mt-2 mb-1">Le Décapeur Thermique</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Idéal pour les multicouches épaisses. La chaleur (\( 300^\circ\text{C} \) à \( 500^\circ\text{C} \)) ramollit les polymères de la peinture qui se boursouflent. Vous n'avez plus qu'à la racler à l'aide d'un racloir d'ébéniste ou d'un couteau à peindre rigide.
+              </p>
+            </div>
+            <div class="mt-4 text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-1 rounded">
+              ✅ Recommandé pour l'ancien.
+            </div>
+          </div>
+
+          <!-- Méthode Chimique -->
+          <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 flex flex-col justify-between">
+            <div>
+              <span class="text-2xl">🧪</span>
+              <h3 class="font-bold text-slate-900 mt-2 mb-1">Le Décapant en Gel</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Un gel chimique solvanté (ou sodique) détruit les liaisons moléculaires de la peinture. Après un temps d'action (15-30 min), la peinture devient une pâte molle facile à retirer au grattoir. Nécessite un rinçage soigné.
+              </p>
+            </div>
+            <div class="mt-4 text-xs font-bold text-slate-700 bg-slate-200/50 px-2 py-1 rounded">
+              ⚠️ Attention aux vapeurs (aérer).
+            </div>
+          </div>
+
+          <!-- Méthode Mécanique Standard -->
+          <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 flex flex-col justify-between">
+            <div>
+              <span class="text-2xl">⚡</span>
+              <h3 class="font-bold text-slate-900 mt-2 mb-1">La Ponceuse Excentrique</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Pour les couches fines ou la finition après grattage. Utilisez un abrasif de grain 40 ou 60 pour le dégrossissage mécanique, puis passez au grain 80, 120 et 180 pour affiner et lisser les fibres du bois.
+              </p>
+            </div>
+            <div class="mt-4 text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-1 rounded">
+              ✅ Indispensable pour la finition.
+            </div>
+          </div>
+
+          <!-- Méthode Mécanique Intensive (Meuleuse) -->
+          <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 flex flex-col justify-between">
+            <div>
+              <span class="text-2xl">⚙️</span>
+              <h3 class="font-bold text-slate-900 mt-2 mb-1">La Meuleuse d'Angle</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Méthode ultra-rapide pour peintures épaisses vitrifiées. 
+                <br>• <strong>Disque Strip-it (nylon noir/violet) :</strong> Parfait ! Décape sans attaquer le bois sous-jacent.
+                <br>• <strong>Disque à lamelles :</strong> Extrêmement agressif, risque important de creuser des vagues dans le bois.
+                <br>• <strong>Brosse métallique :</strong> À éviter, sauf pour créer volontairement un effet rustique "veiné/brossé".
+              </p>
+            </div>
+            <div class="mt-4 text-xs font-bold text-rose-700 bg-rose-50 px-2 py-1 rounded">
+              ⚠️ Masque P3 + Lunettes exigés !
+            </div>
+          </div>
+        </div>
+
+        <!-- Méthode recommandée -->
+        <div class="p-5 bg-emerald-50 border-l-4 border-emerald-500 rounded-xl space-y-3 text-sm text-slate-700">
+          <h3 class="font-bold text-emerald-900">✅ Séquence recommandée pour une restauration propre</h3>
+          <div class="mermaid w-full max-w-xl">
+            graph LR
+              A[Diagnostic et test] --> B[Décapant gel]
+              B --> C[Grattoir et spatule]
+              C --> D[Meuleuse seulement localement]
+              D --> E[Ponceuse avec aspiration]
+              E --> F[Nettoyage et finition]
+          </div>
+          <ol class="list-decimal pl-5 space-y-1 text-xs leading-relaxed">
+            <li>Déposez la porte, retirez la quincaillerie et faites un essai sur une zone peu visible. Vérifiez les clous, le placage et l'état du bois.</li>
+            <li>Appliquez le décapant en gel par petites zones, en couche suffisamment épaisse. Respectez strictement le temps indiqué par le fabricant : ne laissez pas le gel sécher.</li>
+            <li>Retirez la peinture ramollie avec une spatule ou un grattoir à angle faible. Répétez l'application plutôt que de forcer et de creuser le bois.</li>
+            <li>Utilisez la meuleuse uniquement sur les résidus très adhérents et sur de petites zones, jamais comme première étape sur toute la porte.</li>
+            <li>Terminez à la ponceuse excentrique avec aspiration, en progressant du grain 80 vers 120 puis 180 selon la finition souhaitée.</li>
+          </ol>
+        </div>
+
+        <!-- Mode opératoire détaillé -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+          <div class="p-5 rounded-xl border border-slate-200 bg-white">
+            <h3 class="font-bold text-slate-900 mb-2">🧪 Décapant chimique : ramollir, ne pas dissoudre le bois</h3>
+            <ul class="list-disc pl-5 text-xs text-slate-600 space-y-2 leading-relaxed">
+              <li>Travaillez à plat, dans un local ventilé, avec gants résistants aux solvants, lunettes et vêtements couvrants.</li>
+              <li>Protégez le sol et utilisez un bac ou une bâche pour récupérer les résidus. Ne les rincez pas dans l'évier.</li>
+              <li>Testez la compatibilité sur une petite zone : certains décapants tachent le chêne, attaquent les colles ou soulèvent un placage.</li>
+              <li>Retirez les résidus selon la notice du produit. Un rinçage à l'eau n'est pas toujours approprié : suivez la fiche technique, puis laissez sécher complètement avant ponçage.</li>
+            </ul>
+          </div>
+          <div class="p-5 rounded-xl border border-slate-200 bg-white">
+            <h3 class="font-bold text-slate-900 mb-2">⚙️ Meuleuse : outil de secours, main légère</h3>
+            <ul class="list-disc pl-5 text-xs text-slate-600 space-y-2 leading-relaxed">
+              <li>Privilégiez un disque non tissé de décapage type nylon abrasif, monté avec le carter adapté. Il chauffe moins et se charge moins qu'un abrasif classique.</li>
+              <li>Évitez le disque à tronçonner : il est interdit pour cette opération. Le disque à lamelles est réservé aux résidus localisés et peut creuser le bois en une seconde.</li>
+              <li>Travaillez à plat, sans appuyer, avec la meuleuse presque parallèle à la surface. Faites des passes croisées très courtes et contrôlez souvent au toucher et à la lumière rasante.</li>
+              <li>La brosse métallique ne donne pas une surface lisse : elle creuse les parties tendres et ne convient que si vous assumez un aspect brossé.</li>
+            </ul>
+          </div>
+          <div class="p-5 rounded-xl border border-slate-200 bg-white">
+            <h3 class="font-bold text-slate-900 mb-2">⚡ Ponceuse : uniformiser et préparer</h3>
+            <ul class="list-disc pl-5 text-xs text-slate-600 space-y-2 leading-relaxed">
+              <li>Utilisez une ponceuse excentrique avec aspiration. La ponceuse ne doit pas porter tout son poids sur un bord : gardez la semelle plane.</li>
+              <li>Commencez au grain 80 après le décapage. N'utilisez le grain 40 ou 60 que pour un défaut local et avec beaucoup de contrôle.</li>
+              <li>Passez ensuite au grain 120 puis 150/180. Ne sautez pas plus d'une taille de grain et dépoussiérez entre chaque passe.</li>
+              <li>Sur moulures, chants et angles, préférez le ponçage manuel : la machine arrondit rapidement les profils.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="p-5 bg-rose-50 border-l-4 border-rose-500 rounded-xl text-xs text-rose-900 leading-relaxed space-y-2">
+          <h3 class="font-bold">⚠️ Peinture ancienne : traiter le plomb comme un risque réel</h3>
+          <p>Une peinture ancienne peut contenir du plomb. Évitez de la chauffer fortement et ne la poncez ou meulez pas à sec avant d'avoir évalué ce risque. Faites réaliser un diagnostic si l'âge ou l'origine de la peinture sont inconnus. Pour une peinture au plomb, privilégiez une méthode qui limite les poussières, confinez la zone, utilisez une aspiration adaptée et faites appel à un professionnel si nécessaire.</p>
+          <p>Un masque P3 ne remplace pas une protection complète : il faut aussi protéger les yeux, la peau, l'environnement et empêcher la dispersion des poussières. Consultez la notice du produit chimique et les règles locales de gestion des déchets.</p>
+        </div>
+
+        <div class="p-5 bg-amber-50 border-l-4 border-amber-500 rounded-xl space-y-3 text-sm text-slate-700">
+          <h3 class="font-bold text-amber-900">🧭 Diagnostic : le grain 40 ne mord pas</h3>
+          <p class="text-xs leading-relaxed">Une peinture qui reste intacte sous un grain 40 est probablement trop dure, vitrifiée, élastique ou chargée en couches. La ponceuse n'est alors pas l'outil de décapage : son abrasif chauffe, se glace et patine sur la surface.</p>
+          <ol class="list-decimal pl-5 text-xs space-y-1 leading-relaxed">
+            <li>Arrêtez de pousser sur la ponceuse. Une pression excessive réduit l'orbite, chauffe la peinture et charge le disque.</li>
+            <li>Testez un racloir ou une spatule rigide sur une petite zone. Si la peinture s'écaille ou se soulève, retirez l'épaisseur mécaniquement.</li>
+            <li>Si elle reste dure et adhérente, appliquez un décapant en gel adapté, puis raclez les couches ramollies.</li>
+            <li>Réservez la meuleuse avec disque nylon abrasif aux résidus localisés, après avoir vérifié l'absence de clous et testé sur une zone cachée.</li>
+            <li>Revenez ensuite à la ponceuse excentrique, grain 80 puis 120, pour égaliser le bois. Le grain 40 n'est pas une obligation de finition.</li>
+          </ol>
+          <p class="text-xs font-bold text-amber-900">Règle pratique : la ponceuse prépare la surface ; le racloir, le décapant ou un outil de décapage dédié enlève une peinture qui ne se laisse pas poncer.</p>
+        </div>
+
+        <!-- Note sur l'exception : la décapeuse de surface -->
+        <div class="p-4 bg-blue-50 border-l-4 border-blue-500 rounded-xl text-xs text-slate-700 leading-relaxed">
+          <strong style="color: var(--deep-sea);">🛠️ L'exception technologique : La Décapeuse à peinture (ex: Metabo LF 724 S)</strong>
+          <br>Il existe un outil spécifique qui ressemble à une affleureuse mais dont la cinématique est totalement différente. Il utilise un tambour de coupe horizontal équipé de petites lames de carbure de tungstène tournant à vitesse modérée. Il permet de peler littéralement la peinture sur des surfaces planes avec un réglage de profondeur au centième de millimètre (de 0 à 0.3 mm). C'est le seul outil de coupe rotatif adapté au décapage.
+        </div>
+      </section>
+
+      <!-- Section 3: Le vrai rôle de l'affleureuse sur une porte -->
+      <section class="space-y-6">
+        <h2 class="text-2xl font-black text-slate-900 border-b pb-2" style="border-color: var(--blue); color: var(--deep-sea);">
+          3. Le vrai rôle de l'affleureuse : Encastrer des Paumelles (Charnières)
+        </h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Si l'affleureuse est à proscrire pour décaper, elle est en revanche l'<strong>outil roi</strong> pour poser ou remplacer la quincaillerie d'une porte. Réaliser une entaille de paumelle (mortaise peu profonde) parfaitement plate au ciseau à bois demande des années de pratique. À l'affleureuse, c'est une affaire de 2 minutes pour un résultat parfait au dixième de millimètre près.
+        </p>
+
+        <!-- Process Flowchart with Mermaid -->
+        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 flex flex-col items-center gap-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400 font-mono text-slate-400">Le flux de travail pour encastrer une paumelle</span>
+          <div class="mermaid w-full max-w-md">
+            graph TD
+              A[Étape 1: Mesurer l'épaisseur de la paumelle] -->|Mesure précise au pied à coulisse| B[Étape 2: Régler la profondeur de l'affleureuse]
+              B -->|Profondeur = Épaisseur exacte| C[Étape 3: Brider un gabarit de guidage rectiligne]
+              C -->|Butée en bois vissée ou serrée| D[Étape 4: Évider le contour à la fraise droite]
+              D -->|Usinage en passes progressives| E[Étape 5: Équarrir les angles intérieurs]
+              E -->|Ciseau à bois pour faire des angles droits| F[Étape 6: Poser la paumelle à fleur du bois]
+          </div>
+        </div>
+
+        <!-- Guide pratique pas à pas -->
+        <div class="space-y-6 text-sm text-slate-600">
+          <h3 class="text-lg font-bold text-slate-900">Le protocole d'entaillage de précision :</h3>
+          
+          <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-4">
+            <h4 class="font-bold text-slate-800 flex items-center gap-2">
+              <span class="text-white bg-slate-800 rounded-full w-5 h-5 flex items-center justify-center text-xs">1</span>
+              Le réglage micrométrique de la profondeur (\( p \))
+            </h4>
+            <p class="leading-relaxed">
+              Mesurez l'épaisseur de la lame métallique de votre paumelle au pied à coulisse (notons \( e \), typiquement \( 2.5 \) mm). 
+              <br>Réglez la plongée de votre affleureuse munie d'une <strong>fraise droite de diamètre 8 mm ou 10 mm</strong> pour que la saillie de la fraise soit rigoureusement égale à \( p = e \). Faites un essai de profondeur sur une chute pour vérifier que la paumelle s'y insère parfaitement "à fleur".
+            </p>
+
+            <h4 class="font-bold text-slate-800 flex items-center gap-2">
+              <span class="text-white bg-slate-800 rounded-full w-5 h-5 flex items-center justify-center text-xs">2</span>
+              La mise en place du gabarit de guidage
+            </h4>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+              <div class="md:col-span-7 space-y-2">
+                <p class="leading-relaxed">
+                  Tracer la silhouette de la paumelle sur le chant de la porte. Pour guider l'affleureuse de façon rectiligne, vous n'avez pas besoin d'un gabarit complexe : il vous suffit de brider une chute de bois bien plane (une "règle de guidage") parallèlement à votre tracé. 
+                </p>
+                <p class="leading-relaxed font-semibold" style="color: var(--blue);">
+                  Calcul de l'écartement du guide (\( D_{\text{guide}} \)) :
+                </p>
+                <p class="font-mono text-xs bg-slate-200 p-2 rounded">
+                  \( D_{\text{guide}} = D_{\text{mortaise}} + (R_{\text{semelle}} - R_{\text{fraise}}) \)
+                </p>
+                <p class="text-xs leading-relaxed text-slate-500">
+                  Où \( R_{\text{semelle}} \) est la distance entre le centre de la fraise et le bord plat de la semelle de votre affleureuse, et \( R_{\text{fraise}} \) est le rayon de votre fraise. Cet offset garantit que l'affleureuse s'arrête exactement sur le trait de coupe.
+                </p>
+              </div>
+              
+              <!-- SVG : Explication de l'offset du guide -->
+              <div class="md:col-span-5 bg-white p-4 rounded-xl border border-slate-100 flex justify-center shadow-inner">
+                <svg width="220" height="160" viewBox="0 0 220 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Porte (chant) -->
+                  <rect x="20" y="20" width="180" height="120" rx="2" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.5" />
+                  <text x="110" y="130" fill="#475569" font-size="9" font-weight="bold" text-anchor="middle">CHANT DE LA PORTE</text>
+                  
+                  <!-- Guide Bridé -->
+                  <rect x="20" y="20" width="60" height="120" fill="#CBD5E1" stroke="#64748B" stroke-width="1" />
+                  <text x="50" y="85" fill="#475569" font-size="8" font-weight="bold" text-anchor="middle" transform="rotate(-90 50 80)">GUIDE BRIDÉ</text>
+                  
+                  <!-- Semelle de l'affleureuse -->
+                  <circle cx="120" cy="80" r="30" fill="#abdbed" fill-opacity="0.3" stroke="#3174af" stroke-width="1.5" />
+                  <line x1="90" y1="80" x2="150" y2="80" stroke="#3174af" stroke-dasharray="2 2" />
+                  
+                  <!-- Fraise droite -->
+                  <circle cx="120" cy="80" r="5" fill="#173b64" />
+                  
+                  <!-- Cotes et flèches -->
+                  <path d="M 80 80 H 120" stroke="#F43F5E" stroke-width="1.5" marker-start="url(#dot-red)" marker-end="url(#dot-red)"/>
+                  <text x="100" y="73" fill="#F43F5E" font-size="8" font-weight="black" text-anchor="middle">Rayon Semelle</text>
+                  
+                  <defs>
+                    <marker id="dot-red" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4">
+                      <circle cx="5" cy="5" r="3" fill="#F43F5E"/>
+                    </marker>
+                  </defs>
+                </svg>
+              </div>
+            </div>
+
+            <h4 class="font-bold text-slate-800 flex items-center gap-2">
+              <span class="text-white bg-slate-800 rounded-full w-5 h-5 flex items-center justify-center text-xs">3</span>
+              L'évidement et la finition des angles
+            </h4>
+            <p class="leading-relaxed">
+              Démarrez l'affleureuse, amenez la semelle contre le guide en bois, plongez dans la matière et balayez de la gauche vers la droite pour évider tout l'intérieur de l'encoche de la paumelle. 
+              <br>Le fond est désormais d'une planéité parfaite, mais les angles intérieurs formés par l'affleureuse sont ronds (rayon de la fraise). Pour encastrer la paumelle métallique aux angles droits, utilisez un <strong>ciseau à bois bien affûté</strong> placé verticalement dans les coins pour couper proprement l'arrondi en angle droit (on appelle cela l'<strong>équarrissage</strong>).
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Devoir et Questions -->
+      <section class="bg-blue-50/50 p-6 rounded-2xl border border-blue-100 space-y-4">
+        <h3 class="text-lg font-black text-slate-900" style="color: var(--deep-sea);">💬 À vous de jouer : Quel est l'état actuel de votre porte ?</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Pour vous conseiller au mieux pour la suite de vos travaux, dites-moi :
+        </p>
+        <ul class="list-disc pl-5 text-xs text-slate-700 space-y-2">
+          <li><strong>Quel type de bois compose votre porte ?</strong> (Bois massif type chêne/sapin, ou porte moderne alvéolaire/isoplane ? Les portes modernes alvéolaires ont des chants très minces où l'usinage à l'affleureuse demande une attention particulière sur la profondeur).</li>
+          <li><strong>Combien de couches de peinture devez-vous retirer ?</strong> Si la peinture s'écaille déjà, un simple grattage au racloir d'ébéniste (sans chaleur) peut suffire.</li>
+          <li><strong>Devez-vous installer de nouvelles paumelles ou simplement ajuster la porte (rabotage du bas de la porte) ?</strong> (L'affleureuse équipée d'une fraise droite et d'un guide peut également servir à raccourcir proprement le bas d'une porte de quelques millimètres après la pose d'un nouveau sol !).</li>
+        </ul>
+      </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="p-6 bg-slate-50 border-t border-slate-100 flex justify-between items-center text-xs text-slate-500">
+      <div>
+        <span>Cours d'Ébénisterie Moderne — opencode</span>
+      </div>
+      <div>
+        <span class="font-semibold text-slate-700 font-mono">Leçon #0002 — Fin</span>
+      </div>
+    </footer>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leçon #0003 — Usiner un tenon et une mortaise</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    mermaid.initialize({ startOnLoad: true, theme: 'base', themeVariables: { primaryColor: '#abdbed', primaryTextColor: '#173b64', primaryBorderColor: '#3174af', lineColor: '#3174af', secondaryColor: '#ade8eb' } });
+  </script>
+  <style>
+    :root { --deep-sea:#173b64; --blue:#3174af; --mist:#abdbed; --electric-wind:#ade8eb; }
+    body { font-family: Inter, system-ui, sans-serif; color:#1e293b; background:#f8fafc; }
+    .shadow-soft { box-shadow:0 4px 20px -2px rgba(23,59,100,.10); }
+  </style>
+</head>
+<body class="p-4 md:p-8">
+  <main class="max-w-4xl mx-auto bg-white rounded-2xl shadow-soft overflow-hidden border border-slate-100">
+    <header class="p-6 md:p-8 text-white" style="background:linear-gradient(135deg,var(--deep-sea),var(--blue));">
+      <span class="px-2 py-1 text-xs font-bold rounded uppercase text-slate-900" style="background:var(--electric-wind)">Leçon #0003</span>
+      <h1 class="mt-3 text-3xl font-black">Usiner un tenon et une mortaise</h1>
+      <p class="mt-2 text-sm opacity-90 max-w-2xl">Réaliser un assemblage bois-bois solide, précis et collable avec une scie sauteuse, une affleureuse et quelques gabarits simples.</p>
+    </header>
+
+    <div class="p-6 md:p-8 space-y-10">
+      <section class="space-y-4">
+        <h2 class="text-2xl font-black" style="color:var(--deep-sea)">1. Le modèle mental : une épaule qui porte</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">Le <strong>tenon</strong> est la languette mâle ; la <strong>mortaise</strong> est le logement femelle. La résistance ne vient pas seulement de la colle : les joues du tenon et surtout ses épaules empêchent la rotation et transmettent les efforts.</p>
+        <div class="mermaid bg-slate-50 rounded-xl p-5">
+          graph LR
+            A[Pièce porteuse] --> B[Tenon : longueur L, largeur b]
+            B --> C[Mortaise : même axe, jeu contrôlé]
+            C --> D[Épaules en appui]
+            D --> E[Assemblage rigide]
+        </div>
+        <div class="p-4 bg-amber-50 border-l-4 border-amber-500 rounded-xl text-xs text-slate-700 leading-relaxed"><strong>Règle de départ :</strong> pour une pièce de 30 mm d'épaisseur, commencez avec un tenon de 8 à 10 mm d'épaisseur, une longueur de 25 à 35 mm et des joues suffisamment épaisses pour ne pas fendre. Validez toujours ces cotes sur une chute.</div>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-2xl font-black" style="color:var(--deep-sea)">2. Vue 3D de l'assemblage</h2>
+        <p class="text-sm text-slate-600">La pièce bleue représente le montant avec la mortaise ; la pièce bois représente la traverse avec le tenon. Le bouton permet de séparer les pièces.</p>
+        <div class="rounded-2xl overflow-hidden bg-slate-950 border border-slate-200">
+          <div id="tenon-viewer" class="h-80"></div>
+          <div class="p-3 bg-slate-900 flex gap-2 justify-center">
+            <button id="explode-tenon" class="px-3 py-2 rounded bg-cyan-100 text-slate-900 text-xs font-bold">Voir l'assemblage</button>
+            <button id="reset-tenon" class="px-3 py-2 rounded bg-slate-700 text-white text-xs font-bold">Réinitialiser</button>
+          </div>
+        </div>
+        <script>
+          window.addEventListener('DOMContentLoaded', () => {
+            const el = document.getElementById('tenon-viewer');
+            const scene = new THREE.Scene(); scene.background = new THREE.Color('#0f172a');
+            const camera = new THREE.PerspectiveCamera(38, el.clientWidth / el.clientHeight, .1, 100); camera.position.set(27, 19, 31); camera.lookAt(0, 5, 0);
+            const renderer = new THREE.WebGLRenderer({ antialias:true }); renderer.setSize(el.clientWidth, el.clientHeight); renderer.setPixelRatio(Math.min(devicePixelRatio,2)); el.appendChild(renderer.domElement);
+            scene.add(new THREE.HemisphereLight(0xffffff,0x173b64,1.4)); const light = new THREE.DirectionalLight(0xffffff,1.4); light.position.set(15,30,20); scene.add(light);
+            const montantMat = new THREE.MeshStandardMaterial({ color:0x3174af, roughness:.7 }); const traverseMat = new THREE.MeshStandardMaterial({ color:0xc29168, roughness:.7 }); const tenonMat = new THREE.MeshStandardMaterial({ color:0xade8eb, roughness:.5 });
+            const part = (size,pos,mat) => { const m = new THREE.Mesh(new THREE.BoxGeometry(...size),mat); m.position.set(...pos); scene.add(m); return m; };
+            const montant = part([5,24,5],[-9,10,0],montantMat); const traverse = part([22,5,5],[3,17,0],traverseMat); const tenon = part([5,3.8,3.8],[-7,17,0],tenonMat); let separated = false;
+            const setState = value => { separated = value; tenon.position.x = value ? -2 : -7; traverse.position.x = value ? 8 : 3; };
+            document.getElementById('explode-tenon').onclick = () => setState(!separated); document.getElementById('reset-tenon').onclick = () => setState(false);
+            let t=0; const animate=()=>{ requestAnimationFrame(animate); t+=.005; scene.rotation.y=t; renderer.render(scene,camera); }; animate();
+            window.addEventListener('resize',()=>{ camera.aspect=el.clientWidth/el.clientHeight; camera.updateProjectionMatrix(); renderer.setSize(el.clientWidth,el.clientHeight); });
+          });
+        </script>
+      </section>
+
+      <section class="space-y-5">
+        <h2 class="text-2xl font-black" style="color:var(--deep-sea)">3. Protocole avec l'affleureuse</h2>
+        <div class="grid md:grid-cols-2 gap-5 text-sm">
+          <article class="p-5 rounded-xl bg-slate-50 border border-slate-200"><h3 class="font-bold">A. Fabriquer le gabarit de mortaise</h3><p class="mt-2 text-xs text-slate-600 leading-relaxed">Utilisez deux guides parallèles bridés sur la pièce. L'écartement intérieur du gabarit doit correspondre à la largeur de la mortaise, augmenté de l'offset entre le bord de la semelle et le bord de la fraise. Vérifiez ce calcul sur une chute.</p></article>
+          <article class="p-5 rounded-xl bg-slate-50 border border-slate-200"><h3 class="font-bold">B. Creuser la mortaise</h3><p class="mt-2 text-xs text-slate-600 leading-relaxed">Utilisez une fraise droite ou hélicoïdale. Faites plusieurs passes de 3 à 5 mm, sans dépasser la profondeur prévue. Pour une mortaise débouchante, placez une pièce martyr en sortie afin d'éviter l'éclatement.</p></article>
+          <article class="p-5 rounded-xl bg-slate-50 border border-slate-200"><h3 class="font-bold">C. Détourer le tenon</h3><p class="mt-2 text-xs text-slate-600 leading-relaxed">Dégrossissez à la scie sauteuse en laissant 2 à 3 mm, puis copiez les joues contre un guide ou un gabarit. La fraise doit enlever peu de matière à chaque passe. Conservez les épaules parfaitement d'équerre.</p></article>
+          <article class="p-5 rounded-xl bg-slate-50 border border-slate-200"><h3 class="font-bold">D. Ajuster et équarrir</h3><p class="mt-2 text-xs text-slate-600 leading-relaxed">La fraise laisse des angles arrondis dans la mortaise. Équarrissez-les au ciseau, puis ajustez le tenon progressivement. Il doit entrer à la main, sans marteau, et rester en place sans jeu perceptible.</p></article>
+        </div>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-2xl font-black" style="color:var(--deep-sea)">4. Tolérance, collage et contrôle</h2>
+        <ul class="list-disc pl-5 text-sm text-slate-600 space-y-2 leading-relaxed">
+          <li>Mesurez la largeur réelle de la mortaise et ajustez le tenon à partir de cette mesure, pas seulement du plan.</li>
+          <li>Prévoyez un jeu latéral faible, typiquement de l'ordre de 0,1 à 0,2 mm pour un assemblage collé, à confirmer avec l'essence et l'humidité du bois.</li>
+          <li>Un tenon trop serré peut fendre le montant ; un tenon trop lâche ne crée pas de joint mécanique fiable.</li>
+          <li>Pour un assemblage démontable, ne collez pas et prévoyez une clavette bois ou une goupille traversante en bois.</li>
+          <li>Pour une structure de meuble, validez l'assemblage à blanc puis chargez progressivement un prototype avant le bois final.</li>
+        </ul>
+        <div class="p-5 rounded-xl bg-rose-50 border-l-4 border-rose-500 text-xs text-rose-900 leading-relaxed"><strong>Sécurité :</strong> pièce solidement bridée, fraise adaptée et intacte, lunettes, protection auditive et aspiration. Ne tenez jamais la pièce à la main pendant l'usinage.</div>
+      </section>
+
+      <section class="p-5 rounded-2xl bg-blue-50 border border-blue-100 space-y-3">
+        <h2 class="text-lg font-black" style="color:var(--deep-sea)">Défi sur chute</h2>
+        <p class="text-xs text-slate-700">Réalisez un tenon de 10 × 30 × 25 mm et sa mortaise correspondante dans deux chutes. Objectif : assembler à la main, démonter sans outil, puis vérifier au réglet que les épaules sont jointives. Si vous devez frapper, l'ajustement est trop serré.</p>
+        <label class="flex gap-2 text-xs"><input type="checkbox" /> Le tenon entre sans marteau.</label>
+        <label class="flex gap-2 text-xs"><input type="checkbox" /> Les épaules sont fermées sans jour.</label>
+        <label class="flex gap-2 text-xs"><input type="checkbox" /> L'assemblage ne présente pas de rotation perceptible.</label>
+        <p class="text-xs italic text-slate-500">Posez-moi une question avec vos dimensions et une photo mentale de votre pièce : nous vérifierons le choix des cotes ensemble.</p>
+      </section>
+    </div>
+    <footer class="p-5 bg-slate-50 border-t text-xs text-slate-500 flex justify-between"><span>Menuiserie & Affleureuse</span><strong>Leçon #0003</strong></footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leçon #0001 — Le Quadripode Réciproque Architectural</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Mermaid.js -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'base',
+      themeVariables: {
+        primaryColor: '#abdbed',
+        primaryTextColor: '#173b64',
+        primaryBorderColor: '#3174af',
+        lineColor: '#3174af',
+        secondaryColor: '#ade8eb',
+        tertiaryColor: '#ffffff'
+      }
+    });
+  </script>
+  <!-- MathJax -->
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+  <style>
+    :root {
+      --deep-sea: #173b64;
+      --blue: #3174af;
+      --mist: #abdbed;
+      --electric-wind: #ade8eb;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #1e293b;
+      background-color: #f8fafc;
+    }
+    .custom-shadow {
+      box-shadow: 0 4px 20px -2px rgba(23, 59, 100, 0.08), 0 2px 8px -1px rgba(23, 59, 100, 0.04);
+    }
+  </style>
+</head>
+<body class="p-4 md:p-8">
+
+  <div class="max-w-4xl mx-auto bg-white border border-slate-100 rounded-2xl custom-shadow overflow-hidden">
+    <!-- Header -->
+    <header class="p-6 md:p-8 text-white flex flex-col md:flex-row justify-between items-start md:items-center gap-4" style="background: linear-gradient(135deg, var(--deep-sea) 0%, var(--blue) 100%);">
+      <div>
+        <div class="flex items-center gap-2 mb-2">
+          <span class="px-2 py-1 text-xs font-semibold rounded uppercase tracking-wider text-slate-800" style="background-color: var(--electric-wind);">Leçon #0001 (Adaptée)</span>
+          <span class="text-xs opacity-75">Niveau : Intermédiaire / Passionné</span>
+        </div>
+        <h1 class="text-3xl font-black tracking-tight">Le Quadripode Réciproque Architectural</h1>
+        <p class="text-sm opacity-90 mt-1 max-w-xl">Fabriquer un piètement de table basse auto-porteur pour plateau de verre rectangulaire, à l'aide d'une scie sauteuse, d'une affleureuse et d'un emboîtement à 90°.</p>
+      </div>
+      <div class="text-right">
+        <span class="text-xs bg-white/20 px-3 py-1.5 rounded-full font-mono font-semibold">Temps estimé : 5-7h</span>
+      </div>
+    </header>
+
+    <!-- Navigation / Context -->
+    <nav class="bg-slate-50 border-b border-slate-100 px-6 py-3 text-xs text-slate-500 flex justify-between items-center">
+      <div class="flex items-center gap-2">
+        <span>📍 Projet : Piètement Table Basse</span>
+        <span>•</span>
+        <a href="../reference/0001-vocabulaire-joints-affleureuse.html" target="_blank" rel="noopener" class="hover:underline text-slate-700 font-semibold" style="color: var(--blue);" title="Ouvrir le lexique dans un nouvel onglet">Consulter le Lexique Technique →</a>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="p-6 md:p-8 space-y-12">
+      
+      <!-- Section 1: Le Concept Architectural -->
+      <section class="space-y-4">
+        <h2 class="text-2xl font-black text-slate-900 border-b pb-2" style="border-color: var(--blue); color: var(--deep-sea);">
+          1. Physique & Architecture de la Structure Réciproque Rectangulaire
+        </h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          En architecture et en charpente de génie civil, un <strong>reciprocal frame</strong> (ou grille réciproque) est une structure tridimensionnelle d'éléments auto-porteurs. Chaque poutre s'appuie sur la suivante de manière circulaire. L'ensemble est parfaitement stable par pure gravité, sans nécessiter de fixation métallique externe.
+        </p>
+        <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-xl space-y-2">
+          <h4 class="font-bold text-sm text-slate-800" style="color: var(--deep-sea);">⚖️ Physique de l'équilibre pour un plateau rectangulaire :</h4>
+          <p class="text-xs text-slate-700 leading-relaxed">
+            Un plateau de verre <strong>rectangulaire</strong> présente un porte-à-faux important au niveau de ses quatre coins. Si l'on utilise un tripode (3 points d'appui au sol formant un triangle de stabilité), les coins du rectangle dépassent largement de ce triangle. Toute pression verticale appliquée sur un coin de la table crée un couple de basculement qui risque de faire lever le pied opposé et de renverser la table.
+          </p>
+          <p class="text-xs text-slate-700 leading-relaxed">
+            La solution d'ingénierie ultime est de passer à un <strong>Quadripode Réciproque (4 pieds)</strong>. Les quatre pieds sont identiques et s'assemblent en boucle fermée au centre en formant un carré ouvert de dessus. Les quatre points d'appui au sol et sous le verre s'écartent vers les quatre quadrants du rectangle de verre. Le polygone de stabilité est ainsi considérablement élargi, neutralisant tout risque de basculement, tout en conservant l'esthétique hypnotisante de la réciprocité visible sous le plateau de verre !
+          </p>
+          <p class="text-xs text-emerald-800 font-bold">
+            💡 Avantage usinage : Les intersections à mi-bois dans un quadripode se croisent à exactement 90°. Cela simplifie énormément le réglage de vos guides de fraisage à l'affleureuse par rapport à l'angle complexe de 60° du tripode ! Et vous n'avez toujours qu'un SEUL gabarit Master en MDF à réaliser pour reproduire les 4 pieds identiques.
+          </p>
+        </div>
+
+        <!-- Force Flowchart with Mermaid -->
+        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 flex flex-col items-center gap-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Diagramme de transfert des forces de compression (Quadripode)</span>
+          <div class="mermaid w-full max-w-sm">
+            graph TD
+              G[Plateau en Verre Rectangulaire] --> P1[Pied 1]
+              G --> P2[Pied 2]
+              G --> P3[Pied 3]
+              G --> P4[Pied 4]
+              P1 -->|Cisaillement 90°| P2
+              P2 -->|Cisaillement 90°| P3
+              P3 -->|Cisaillement 90°| P4
+              P4 -->|Cisaillement 90°| P1
+              P1 -->|Réaction d'appui| Sol[Sol : Stabilité Statique]
+              P2 -->|Réaction d'appui| Sol
+              P3 -->|Réaction d'appui| Sol
+              P4 -->|Réaction d'appui| Sol
+          </div>
+          <p class="text-xs text-slate-500 text-center max-w-lg font-mono">
+            Dans un quadripode, la boucle fermée de cisaillement mécanique de p1 à p4 lie solidairement les quatre éléments. Le poids du verre plaque les assemblages les uns dans les autres.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 1b: Rendu 3D Interactif -->
+      <section class="space-y-4">
+        <h2 class="text-2xl font-black text-slate-900 border-b pb-2" style="border-color: var(--blue); color: var(--deep-sea);">
+          1b. Modélisation 3D Interactive du Rendu Final
+        </h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Manipulez le modèle 3D ci-dessous pour appréhender la géométrie tridimensionnelle du tripode réciproque. Vous pouvez faire glisser pour tourner, utiliser la molette pour zoomer, et masquer le plateau en verre pour observer le nœud central à mi-bois.
+        </p>
+
+        <!-- Canvas and Controls -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden custom-shadow relative">
+          <!-- Controls Panel -->
+          <div class="absolute top-4 left-4 z-10 bg-white/90 backdrop-blur-md p-3 rounded-xl border border-slate-100 flex flex-col gap-2 shadow-sm text-xs">
+            <span class="font-bold text-slate-800 border-b pb-1 mb-1">Contrôles 3D</span>
+            <button id="btn-glass" class="px-2.5 py-1.5 rounded bg-blue-600 hover:bg-blue-700 text-white font-bold transition flex items-center gap-1.5">
+              <span id="glass-icon">👁️</span> <span id="glass-text">Masquer le verre</span>
+            </button>
+            <button id="btn-rotate" class="px-2.5 py-1.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition flex items-center gap-1.5">
+              🔄 Rotation Auto : <span id="rotate-status" class="text-emerald-600">ON</span>
+            </button>
+            <button id="btn-reset" class="px-2.5 py-1.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition">
+              🏠 Réinitialiser la caméra
+            </button>
+          </div>
+          
+          <!-- Loading state -->
+          <div id="canvas-loader" class="absolute inset-0 bg-slate-100 flex items-center justify-center text-slate-500 font-semibold z-20">
+            Initialisation du moteur 3D...
+          </div>
+
+          <!-- Canvas -->
+          <div id="canvas-container" class="w-full h-[400px] bg-gradient-to-b from-slate-950 to-slate-900 cursor-grab active:cursor-grabbing"></div>
+          
+          <div class="p-3 bg-slate-100 text-center text-xs text-slate-500 border-t border-slate-200 font-mono">
+            💡 Glissez pour pivoter | Molette pour zoomer | SHIFT + Glisser pour déplacer la cible
+          </div>
+        </div>
+
+        <script>
+          window.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('canvas-container');
+            const loader = document.getElementById('canvas-loader');
+            
+            const width = container.clientWidth;
+            const height = container.clientHeight;
+            
+            // Scene
+            const scene = new THREE.Scene();
+            scene.background = new THREE.Color('#0f172a'); // slate-900
+            
+            // Camera
+            const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
+            camera.position.set(0, 25, 60);
+            
+            // Renderer
+            const renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(width, height);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            renderer.shadowMap.enabled = true;
+            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+            container.appendChild(renderer.domElement);
+            
+            // Remove loader
+            loader.style.display = 'none';
+            
+            // Grid / Ground Plane
+            const gridHelper = new THREE.GridHelper(60, 20, '#334155', '#1e293b');
+            gridHelper.position.y = -12;
+            scene.add(gridHelper);
+            
+            // Lights
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
+            scene.add(ambientLight);
+            
+            const dirLight = new THREE.DirectionalLight(0xffffff, 0.8);
+            dirLight.position.set(20, 40, 20);
+            dirLight.castShadow = true;
+            dirLight.shadow.mapSize.width = 1024;
+            dirLight.shadow.mapSize.height = 1024;
+            dirLight.shadow.camera.near = 0.5;
+            dirLight.shadow.camera.far = 100;
+            const d = 30;
+            dirLight.shadow.camera.left = -d;
+            dirLight.shadow.camera.right = d;
+            dirLight.shadow.camera.top = d;
+            dirLight.shadow.camera.bottom = -d;
+            scene.add(dirLight);
+            
+            const pointLight = new THREE.PointLight(0xade8eb, 0.5, 100);
+            pointLight.position.set(-15, 10, -15);
+            scene.add(pointLight);
+
+            // Materials
+            // Warm Oakwood
+            const woodMaterial = new THREE.MeshStandardMaterial({
+              color: 0xc29168,
+              roughness: 0.65,
+              metalness: 0.1
+            });
+            
+            // Glass tabletop
+            const glassMaterial = new THREE.MeshPhysicalMaterial({
+              color: 0xabdbed,
+              transparent: true,
+              opacity: 0.35,
+              roughness: 0.05,
+              metalness: 0.1,
+              transmission: 0.9,
+              ior: 1.5,
+              thickness: 1.2,
+              side: THREE.DoubleSide
+            });
+            
+            // Table group
+            const tableGroup = new THREE.Group();
+            scene.add(tableGroup);
+            
+            // --- Create an architectural leg ---
+            function createLegGeometry() {
+              const shape = new THREE.Shape();
+              
+              // Curve coordinates of the master leg profile (multiplied by scale factor)
+              shape.moveTo(-11, -12);
+              shape.lineTo(-5, -12);
+              shape.quadraticCurveTo(-1, -12, 1, -8);
+              shape.lineTo(10, 8);
+              shape.quadraticCurveTo(12, 12, 6, 12);
+              shape.lineTo(-2, 12);
+              shape.lineTo(-2, 9);
+              shape.lineTo(5, 9);
+              shape.lineTo(-2, -5);
+              shape.quadraticCurveTo(-5, -10, -11, -10);
+              shape.closePath();
+              
+              const extrudeSettings = {
+                depth: 2.2,
+                bevelEnabled: true,
+                bevelSegments: 3,
+                steps: 1,
+                bevelSize: 0.12,
+                bevelThickness: 0.12
+              };
+              
+              const geometry = new THREE.ExtrudeGeometry(shape, extrudeSettings);
+              geometry.center();
+              return geometry;
+            }
+            
+            const legGeo = createLegGeometry();
+            
+            // Build the 4 legs arranged in a reciprocal loop
+            const legsGroup = new THREE.Group();
+            tableGroup.add(legsGroup);
+            
+            const legs = [];
+            const radius = 4.8; // Radial offset to lock
+            const thicknessOffset = 1.1; // Half-thickness translation along local Z
+            
+            for (let i = 0; i < 4; i++) {
+              const angle = (i * Math.PI) / 2; // Exactly 90 degrees
+              const legMesh = new THREE.Mesh(legGeo, woodMaterial);
+              legMesh.castShadow = true;
+              legMesh.receiveShadow = true;
+              
+              const localGroup = new THREE.Group();
+              localGroup.add(legMesh);
+              localGroup.rotation.y = angle;
+              
+              // Shift the leg radially and offset on local Z to create reciprocal overlapping
+              legMesh.position.set(radius, 0, thicknessOffset);
+              
+              legsGroup.add(localGroup);
+              legs.push(localGroup);
+            }
+            
+            // Glass top (rectangular)
+            const glassGeo = new THREE.BoxGeometry(52, 0.6, 34);
+            const glassMesh = new THREE.Mesh(glassGeo, glassMaterial);
+            glassMesh.position.y = 12.3;
+            glassMesh.castShadow = true;
+            glassMesh.receiveShadow = true;
+            tableGroup.add(glassMesh);
+            
+            // Camera target
+            const target = new THREE.Vector3(0, 0, 0);
+            camera.lookAt(target);
+            
+            // Interaction variables
+            let isDragging = false;
+            let isPanning = false;
+            let prevMouseX = 0;
+            let prevMouseY = 0;
+            let rotationSpeed = 0.004;
+            let autoRotate = true;
+            
+            // Rotation Angles
+            let theta = 0; // azimuthal angle
+            let phi = Math.PI / 6; // polar angle
+            let r = 50; // distance
+            
+            function updateCamera() {
+              phi = Math.max(0.05, Math.min(Math.PI / 2 - 0.05, phi)); // limit vertical rotation
+              camera.position.x = r * Math.sin(theta) * Math.cos(phi);
+              camera.position.z = r * Math.cos(theta) * Math.cos(phi);
+              camera.position.y = r * Math.sin(phi);
+              camera.lookAt(target);
+            }
+            
+            updateCamera();
+            
+            // Drag rotation handlers
+            container.addEventListener('mousedown', (e) => {
+              isDragging = true;
+              if (e.shiftKey) isPanning = true;
+              prevMouseX = e.clientX;
+              prevMouseY = e.clientY;
+              autoRotate = false;
+              document.getElementById('rotate-status').textContent = 'OFF';
+              document.getElementById('rotate-status').className = 'text-rose-600';
+            });
+            
+            window.addEventListener('mousemove', (e) => {
+              if (!isDragging) return;
+              
+              const deltaX = e.clientX - prevMouseX;
+              const deltaY = e.clientY - prevMouseY;
+              
+              if (isPanning) {
+                const factor = r * 0.001;
+                const right = new THREE.Vector3().setFromMatrixColumn(camera.matrix, 0).normalize();
+                const up = new THREE.Vector3().setFromMatrixColumn(camera.matrix, 1).normalize();
+                target.addScaledVector(right, -deltaX * factor);
+                target.addScaledVector(up, deltaY * factor);
+              } else {
+                theta -= deltaX * 0.007;
+                phi += deltaY * 0.007;
+              }
+              
+              prevMouseX = e.clientX;
+              prevMouseY = e.clientY;
+              
+              updateCamera();
+            });
+            
+            window.addEventListener('mouseup', () => {
+              isDragging = false;
+              isPanning = false;
+            });
+            
+            // Zoom on scroll
+            container.addEventListener('wheel', (e) => {
+              e.preventDefault();
+              r += e.deltaY * 0.04;
+              r = Math.max(15, Math.min(120, r));
+              updateCamera();
+            }, { passive: false });
+            
+            // Touch support for mobile
+            container.addEventListener('touchstart', (e) => {
+              isDragging = true;
+              prevMouseX = e.touches[0].clientX;
+              prevMouseY = e.touches[0].clientY;
+              autoRotate = false;
+              document.getElementById('rotate-status').textContent = 'OFF';
+              document.getElementById('rotate-status').className = 'text-rose-600';
+            });
+            
+            container.addEventListener('touchmove', (e) => {
+              if (!isDragging) return;
+              const deltaX = e.touches[0].clientX - prevMouseX;
+              const deltaY = e.touches[0].clientY - prevMouseY;
+              
+              theta -= deltaX * 0.007;
+              phi += deltaY * 0.007;
+              
+              prevMouseX = e.touches[0].clientX;
+              prevMouseY = e.touches[0].clientY;
+              
+              updateCamera();
+            });
+            
+            container.addEventListener('touchend', () => {
+              isDragging = false;
+            });
+            
+            // Buttons actions
+            document.getElementById('btn-glass').addEventListener('click', () => {
+              glassMesh.visible = !glassMesh.visible;
+              const btnText = document.getElementById('glass-text');
+              const btnIcon = document.getElementById('glass-icon');
+              if (glassMesh.visible) {
+                btnText.textContent = "Masquer le verre";
+                btnIcon.textContent = "👁️";
+              } else {
+                btnText.textContent = "Afficher le verre";
+                btnIcon.textContent = "🙈";
+              }
+            });
+            
+            document.getElementById('btn-rotate').addEventListener('click', () => {
+              autoRotate = !autoRotate;
+              const status = document.getElementById('rotate-status');
+              if (autoRotate) {
+                status.textContent = 'ON';
+                status.className = 'text-emerald-600';
+              } else {
+                status.textContent = 'OFF';
+                status.className = 'text-rose-600';
+              }
+            });
+            
+            document.getElementById('btn-reset').addEventListener('click', () => {
+              theta = 0;
+              phi = Math.PI / 6;
+              r = 50;
+              target.set(0, 0, 0);
+              autoRotate = true;
+              document.getElementById('rotate-status').textContent = 'ON';
+              document.getElementById('rotate-status').className = 'text-emerald-600';
+              updateCamera();
+            });
+            
+            // Animation loop
+            function animate() {
+              requestAnimationFrame(animate);
+              
+              if (autoRotate) {
+                theta += rotationSpeed;
+                updateCamera();
+              }
+              
+              renderer.render(scene, camera);
+            }
+            
+            animate();
+            
+            // Handle resizing
+            window.addEventListener('resize', () => {
+              const w = container.clientWidth;
+              const h = container.clientHeight;
+              camera.aspect = w / h;
+              camera.updateProjectionMatrix();
+              renderer.setSize(w, h);
+            });
+          });
+        </script>
+      </section>
+
+      <!-- Section 1c: Défi de conception -->
+      <section class="space-y-6">
+        <h2 class="text-2xl font-black text-slate-900 border-b pb-2" style="border-color: var(--blue); color: var(--deep-sea);">
+          1c. Défi : quatre autres assemblages sans vis ni clous
+        </h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Ne choisissez pas un assemblage parce qu'il est spectaculaire. Comparez sa rigidité latérale, sa démontabilité, la difficulté de fabriquer les gabarits et la quantité de bois de bout exposée. Votre défi est de sélectionner <strong>une seule architecture</strong>, puis de fabriquer d'abord un prototype en bois bon marché.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Idea 1 -->
+          <article class="rounded-2xl border border-slate-200 overflow-hidden bg-white shadow-sm">
+            <div id="joinery-3d-1" class="h-56 bg-slate-950"></div>
+            <div class="p-5 space-y-3">
+              <div class="flex justify-between gap-3"><h3 class="font-bold text-slate-900">A. Portique en tenons-mortaises traversants</h3><span class="text-xs font-bold px-2 py-1 rounded bg-emerald-50 text-emerald-700">Rigidité : ★★★★☆</span></div>
+              <p class="text-xs text-slate-600 leading-relaxed">Deux portiques latéraux portent le plateau. Chaque traverse entre dans les montants par un tenon traversant, puis une clavette en bois bloque mécaniquement l'assemblage. Le détail visible devient un accent architectural.</p>
+              <p class="text-xs text-slate-700"><strong>Méthode :</strong> affleureuse + gabarit pour les mortaises, scie sauteuse pour dégrossir les tenons, ciseau pour les angles. Usiner les tenons légèrement coniques et les clavettes dans le sens perpendiculaire au fil.</p>
+              <p class="text-xs font-bold text-amber-700">Challenge : réussir une mortaise débouchante sans éclater le chant.</p>
+            </div>
+          </article>
+
+          <!-- Idea 2 -->
+          <article class="rounded-2xl border border-slate-200 overflow-hidden bg-white shadow-sm">
+            <div id="joinery-3d-2" class="h-56 bg-slate-950"></div>
+            <div class="p-5 space-y-3">
+              <div class="flex justify-between gap-3"><h3 class="font-bold text-slate-900">B. Deux X croisés à mi-bois</h3><span class="text-xs font-bold px-2 py-1 rounded bg-amber-50 text-amber-700">Difficulté : ★★★☆☆</span></div>
+              <p class="text-xs text-slate-600 leading-relaxed">Deux cadres en X s'entrecroisent sous le plateau. Chaque paire est entaillée à mi-bois au centre ; les deux X se verrouillent par une clé centrale en bois, sans quincaillerie.</p>
+              <p class="text-xs text-slate-700"><strong>Méthode :</strong> fabriquer un gabarit unique, copier quatre bras à l'affleureuse, puis usiner les mi-bois à mi-épaisseur. Ajouter une clé amovible en queue d'aronde pour empêcher le déplacement latéral.</p>
+              <p class="text-xs font-bold text-amber-700">Challenge : maintenir la géométrie plane malgré quatre surfaces de référence.</p>
+            </div>
+          </article>
+
+          <!-- Idea 3 -->
+          <article class="rounded-2xl border border-slate-200 overflow-hidden bg-white shadow-sm">
+            <div id="joinery-3d-3" class="h-56 bg-slate-950"></div>
+            <div class="p-5 space-y-3">
+              <div class="flex justify-between gap-3"><h3 class="font-bold text-slate-900">C. Cadre périphérique à queues d'aronde glissantes</h3><span class="text-xs font-bold px-2 py-1 rounded bg-rose-50 text-rose-700">Difficulté : ★★★★★</span></div>
+              <p class="text-xs text-slate-600 leading-relaxed">Un cadre rectangulaire suit le contour du verre. Quatre pieds s'y emboîtent par des queues d'aronde glissantes : le poids du plateau plaque les pièces au lieu de les extraire.</p>
+              <p class="text-xs text-slate-700"><strong>Méthode :</strong> usiner une rainure trapézoïdale dans le cadre avec une fraise à queue d'aronde, puis le tenon correspondant sur chaque pied. Prévoir une butée d'arrêt et un sens d'insertion unique.</p>
+              <p class="text-xs font-bold text-rose-700">Challenge : obtenir le même angle et le même jeu sur huit surfaces ; faire un prototype avant le bois noble.</p>
+            </div>
+          </article>
+
+          <!-- Idea 4 -->
+          <article class="rounded-2xl border border-slate-200 overflow-hidden bg-white shadow-sm">
+            <div id="joinery-3d-4" class="h-56 bg-slate-950"></div>
+            <div class="p-5 space-y-3">
+              <div class="flex justify-between gap-3"><h3 class="font-bold text-slate-900">D. Noyau central en queues d'aronde radiales</h3><span class="text-xs font-bold px-2 py-1 rounded bg-blue-50 text-blue-700">Esthétique : ★★★★★</span></div>
+              <p class="text-xs text-slate-600 leading-relaxed">Quatre pieds en aile partent d'un noyau carré central. Chaque pied possède un tenon en queue d'aronde qui coulisse radialement dans le noyau ; le verre et la charge empêchent le retrait.</p>
+              <p class="text-xs text-slate-700"><strong>Méthode :</strong> fabriquer le noyau comme une boîte ouverte, usiner quatre logements à queue d'aronde et verrouiller chaque pied par une clavette bois amovible située sous le noyau.</p>
+              <p class="text-xs font-bold text-amber-700">Challenge : concevoir un verrouillage qui ne dépend pas uniquement du poids du verre pendant le déplacement de la table.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-blue-50 border border-blue-100 text-xs text-slate-700 leading-relaxed">
+          <strong style="color: var(--deep-sea);">Question de conception :</strong> laquelle reste stable si quelqu'un pousse latéralement le plateau, laquelle se démonte pour déménager, et laquelle pouvez-vous réellement usiner avec vos guides actuels ? Ne retenez une solution que si vous pouvez répondre à ces trois questions et valider un prototype chargé progressivement.
+        </div>
+
+        <script>
+          // Four compact WebGL previews: they show the structural idea, not construction dimensions.
+          window.addEventListener('DOMContentLoaded', () => {
+            const wood = new THREE.MeshStandardMaterial({ color: 0xc29168, roughness: 0.72 });
+            const darkWood = new THREE.MeshStandardMaterial({ color: 0x6f432d, roughness: 0.78 });
+            const glass = new THREE.MeshPhysicalMaterial({ color: 0xabdbed, transparent: true, opacity: 0.28, roughness: 0.08, transmission: 0.7 });
+            const box = (scene, size, position, material = wood, rotation = [0, 0, 0]) => {
+              const mesh = new THREE.Mesh(new THREE.BoxGeometry(...size), material);
+              mesh.position.set(...position); mesh.rotation.set(...rotation); mesh.castShadow = true; scene.add(mesh); return mesh;
+            };
+            const preview = (id, kind) => {
+              const el = document.getElementById(id); if (!el) return;
+              const scene = new THREE.Scene(); scene.background = new THREE.Color('#0f172a');
+              const camera = new THREE.PerspectiveCamera(38, el.clientWidth / el.clientHeight, .1, 200); camera.position.set(30, 24, 34); camera.lookAt(0, 5, 0);
+              const renderer = new THREE.WebGLRenderer({ antialias: true }); renderer.setSize(el.clientWidth, el.clientHeight); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); el.appendChild(renderer.domElement);
+              scene.add(new THREE.HemisphereLight(0xffffff, 0x173b64, 1.3)); const light = new THREE.DirectionalLight(0xffffff, 1.5); light.position.set(15, 35, 20); scene.add(light);
+              box(scene, [38, .55, 25], [0, 16, 0], glass);
+              if (kind === 1) {
+                [-10, 10].forEach(x => { box(scene, [2.4, 15, 2.4], [x, 7, -6]); box(scene, [2.4, 15, 2.4], [x, 7, 6]); box(scene, [24, 2.4, 2.4], [0, 12, -6]); box(scene, [24, 2.4, 2.4], [0, 12, 6]); });
+              } else if (kind === 2) {
+                for (const z of [-6, 6]) { box(scene, [27, 2.2, 2.2], [0, 7, z], wood, [0, 0, .5]); box(scene, [27, 2.2, 2.2], [0, 7, z], darkWood, [0, 0, -.5]); }
+              } else if (kind === 3) {
+                box(scene, [32, 2.4, 2.4], [0, 12, -9]); box(scene, [32, 2.4, 2.4], [0, 12, 9]); box(scene, [2.4, 15, 2.4], [-13, 7, -7]); box(scene, [2.4, 15, 2.4], [13, 7, -7]); box(scene, [2.4, 15, 2.4], [-13, 7, 7]); box(scene, [2.4, 15, 2.4], [13, 7, 7]);
+              } else {
+                box(scene, [8, 8, 8], [0, 6, 0], darkWood); [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([x, z]) => { const a = Math.atan2(z, x); box(scene, [18, 2.5, 2.5], [x * 8, 8, z * 8], wood, [0, a, 0]); });
+              }
+              let t = 0; const animate = () => { requestAnimationFrame(animate); t += .006; scene.rotation.y = t; renderer.render(scene, camera); }; animate();
+              window.addEventListener('resize', () => { camera.aspect = el.clientWidth / el.clientHeight; camera.updateProjectionMatrix(); renderer.setSize(el.clientWidth, el.clientHeight); });
+            };
+            preview('joinery-3d-1', 1); preview('joinery-3d-2', 2); preview('joinery-3d-3', 3); preview('joinery-3d-4', 4);
+          });
+        </script>
+      </section>
+
+      <!-- Section 1d: Option B détaillée -->
+      <section class="space-y-6">
+        <h2 class="text-2xl font-black text-slate-900 border-b pb-2" style="border-color: var(--blue); color: var(--deep-sea);">
+          1d. Option B — Deux X croisés à mi-bois
+        </h2>
+        <div class="p-5 bg-blue-50 border-l-4 border-blue-500 rounded-xl text-sm text-slate-700 leading-relaxed">
+          <strong style="color:var(--deep-sea)">Principe :</strong> quatre pièces identiques forment deux X latéraux. Chaque X est une paire de pieds croisés à mi-bois ; une traverse supérieure relie les deux X et reçoit le verre. Pour votre géométrie, nous calculons la longueur à partir d'une hauteur de <strong>400 mm</strong> et d'une portée horizontale de <strong>900 mm</strong> entre les points d'appui.
+        </div>
+
+        <div class="p-5 rounded-xl border border-blue-200 bg-white space-y-3">
+          <h3 class="font-bold text-slate-900">Calcul de la longueur d'un pied diagonal</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Hypothèse : le pied va d'un appui au sol à l'appui opposé sous le plateau, et les deux appuis sont séparés horizontalement de 900 mm.</p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-center font-mono text-sm">
+            <div class="p-3 rounded-lg bg-slate-50"><span class="block text-xs text-slate-500">Portée horizontale</span><strong>R = 900 mm</strong></div>
+            <div class="p-3 rounded-lg bg-slate-50"><span class="block text-xs text-slate-500">Hauteur</span><strong>H = 400 mm</strong></div>
+            <div class="p-3 rounded-lg" style="background:var(--electric-wind)"><span class="block text-xs text-slate-500">Longueur théorique</span><strong>L = √(R² + H²)</strong></div>
+          </div>
+          <p class="text-center text-lg font-black" style="color:var(--deep-sea)">L = √(900² + 400²) = √970 000 = <strong>984,9 mm</strong></p>
+          <p class="text-xs text-slate-600 leading-relaxed">L'angle du pied est d'environ <strong>24,0° par rapport à l'horizontale</strong>, soit <strong>66,0° par rapport à la verticale</strong>. La cote finie de chaque pied est donc environ <strong>985 mm</strong>. Débitez une longueur brute de <strong>1035 à 1050 mm</strong> pour garder 25 à 32 mm de marge à chaque extrémité, puis recoupez après le montage à blanc.</p>
+          <p class="text-xs font-bold text-amber-800">Attention : si vos 900 mm désignent la distance entre les deux appuis supérieurs, le calcul est identique uniquement si les appuis au sol sont alignés sur les mêmes verticales. Sinon, mesurez la projection horizontale réelle de chaque diagonale.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm">
+          <article class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+            <h3 class="font-bold text-slate-900">Étape 1 — Préparer les quatre blanks</h3>
+            <p class="mt-2 text-xs text-slate-600 leading-relaxed">Débitez quatre pièces brutes de <strong>1040 × 120 × 30 mm</strong>. La longueur finie théorique sera d'environ <strong>985 mm</strong>. Réservez une face et un chant de référence sur chaque pièce. Marquez la face visible avec un numéro de 1 à 4 ; ne retournez pas une pièce sans reporter le repère.</p>
+          </article>
+          <article class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+            <h3 class="font-bold text-slate-900">Étape 2 — Tracer le centre du X</h3>
+            <p class="mt-2 text-xs text-slate-600 leading-relaxed">Sur la cote finie théorique de 985 mm, placez le centre géométrique à environ <strong>492,5 mm</strong> d'une extrémité. Faites un montage à blanc : le centre réel peut être déplacé de quelques millimètres pour obtenir exactement 400 mm de hauteur et des appuis correctement placés.</p>
+          </article>
+          <article class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+            <h3 class="font-bold text-slate-900">Étape 3 — Reporter la zone de mi-bois</h3>
+            <p class="mt-2 text-xs text-slate-600 leading-relaxed">Tracez une zone de <strong>120 × 30 mm</strong> centrée sur le repère. Sur la première pièce, l'entaille est ouverte depuis la face supérieure ; sur la seconde, elle est ouverte depuis la face inférieure. Ainsi les deux surfaces se retrouvent à fleur.</p>
+          </article>
+          <article class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+            <h3 class="font-bold text-slate-900">Étape 4 — Usiner la première moitié</h3>
+            <p class="mt-2 text-xs text-slate-600 leading-relaxed">Bridez la pièce. Avec une fraise droite, faites plusieurs passes jusqu'à <strong>15 mm</strong> de profondeur, soit la moitié des 30 mm. Utilisez deux guides parallèles pour maintenir la largeur de 120 mm.</p>
+          </article>
+          <article class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+            <h3 class="font-bold text-slate-900">Étape 5 — Usiner la seconde moitié</h3>
+            <p class="mt-2 text-xs text-slate-600 leading-relaxed">Retournez la seconde pièce selon son repère, pas au hasard. Usinez exactement la même zone depuis la face opposée. Équarrissez les quatre angles au ciseau : la fraise laisse des rayons.</p>
+          </article>
+          <article class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+            <h3 class="font-bold text-slate-900">Étape 6 — Former les deux X</h3>
+            <p class="mt-2 text-xs text-slate-600 leading-relaxed">Assemblez les pièces 1–2 puis 3–4. Les épaules doivent être jointives et les deux pieds doivent rester dans le même plan. N'utilisez pas de marteau : corrigez par passes de 0,1 mm maximum.</p>
+          </article>
+          <article class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+            <h3 class="font-bold text-slate-900">Étape 7 — Relier les deux X</h3>
+            <p class="mt-2 text-xs text-slate-600 leading-relaxed">Ajoutez deux traverses de <strong>540 × 80 × 30 mm</strong>, une à l'avant et une à l'arrière. Réalisez des tenons de <strong>30 × 60 × 15 mm</strong> ou des mi-bois correspondants. Le plateau doit reposer sur quatre appuis coplanaires. Ajustez la longueur après contrôle de la diagonale réelle.</p>
+          </article>
+          <article class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+            <h3 class="font-bold text-slate-900">Étape 8 — Clé centrale démontable</h3>
+            <p class="mt-2 text-xs text-slate-600 leading-relaxed">Ajoutez une clé en bois dur de <strong>120 × 30 × 12 mm</strong> sous chaque centre de X si le montage présente du jeu. La clé bloque le glissement sans vis ni clou et reste démontable.</p>
+          </article>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-white overflow-hidden">
+          <h3 class="px-5 pt-5 font-bold text-slate-900">Schéma de découpe côté — une pièce de X</h3>
+          <svg class="w-full h-auto p-4" viewBox="0 0 760 430" role="img" aria-label="Schéma de découpe côté d'une pièce de 900 millimètres avec une entaille à mi-bois de 15 millimètres">
+            <defs>
+              <marker id="xcut-arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#3174af"/></marker>
+              <pattern id="wood-grain" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="18" height="18" fill="#c29168"/><path d="M0 5 C5 1, 11 9, 18 5 M0 13 C7 9, 12 17, 18 12" stroke="#9d6842" stroke-width="1" fill="none" opacity=".65"/></pattern>
+            </defs>
+            <text x="380" y="25" text-anchor="middle" font-size="15" font-weight="bold" fill="#173b64">Pièce finie : 985 × 120 × 30 mm — brut conseillé : 1040 mm</text>
+            <rect x="80" y="100" width="600" height="80" fill="url(#wood-grain)" stroke="#6f432d" stroke-width="3"/>
+            <rect x="370" y="100" width="80" height="40" fill="#f8fafc" stroke="#173b64" stroke-width="2" stroke-dasharray="6 4"/>
+            <text x="410" y="92" text-anchor="middle" font-size="12" font-weight="bold" fill="#173b64">zone retirée</text>
+            <text x="410" y="125" text-anchor="middle" font-size="11" fill="#173b64">120 × 15 mm</text>
+            <line x1="80" y1="220" x2="680" y2="220" stroke="#3174af" stroke-width="2" marker-start="url(#xcut-arrow)" marker-end="url(#xcut-arrow)"/>
+            <line x1="80" y1="185" x2="80" y2="240" stroke="#3174af"/><line x1="680" y1="185" x2="680" y2="240" stroke="#3174af"/>
+            <text x="380" y="245" text-anchor="middle" font-size="14" font-weight="bold" fill="#3174af">985 mm — longueur du pied</text>
+            <line x1="48" y1="100" x2="48" y2="180" stroke="#3174af" stroke-width="2" marker-start="url(#xcut-arrow)" marker-end="url(#xcut-arrow)"/>
+            <line x1="35" y1="100" x2="62" y2="100" stroke="#3174af"/><line x1="35" y1="180" x2="62" y2="180" stroke="#3174af"/>
+            <text x="28" y="145" text-anchor="middle" font-size="13" font-weight="bold" fill="#3174af" transform="rotate(-90 28 145)">120 mm</text>
+            <line x1="370" y1="65" x2="450" y2="65" stroke="#3174af" stroke-width="2" marker-start="url(#xcut-arrow)" marker-end="url(#xcut-arrow)"/>
+            <text x="410" y="55" text-anchor="middle" font-size="12" font-weight="bold" fill="#3174af">zone 120 mm</text>
+            <path d="M370 100 L370 140 L450 140 L450 100" fill="none" stroke="#f43f5e" stroke-width="3"/>
+            <line x1="490" y1="100" x2="490" y2="140" stroke="#f43f5e" stroke-width="2" marker-start="url(#xcut-arrow)" marker-end="url(#xcut-arrow)"/>
+            <text x="520" y="125" font-size="12" font-weight="bold" fill="#f43f5e">15 mm</text>
+            <text x="380" y="290" text-anchor="middle" font-size="13" font-weight="bold" fill="#173b64">Pièce 1 : entaille par le dessus</text>
+            <rect x="80" y="330" width="600" height="55" fill="url(#wood-grain)" stroke="#6f432d" stroke-width="3"/>
+            <rect x="370" y="345" width="80" height="40" fill="#f8fafc" stroke="#173b64" stroke-width="2" stroke-dasharray="6 4"/>
+            <text x="380" y="415" text-anchor="middle" font-size="13" font-weight="bold" fill="#173b64">Pièce 2 : même zone, entaille par le dessous</text>
+          </svg>
+          <p class="px-5 pb-5 text-xs text-slate-500">La vue montre la découpe longitudinale d'une pièce. En vue de dessus, la zone d'entaille fait 120 mm de large ; les deux pièces sont ensuite croisées à 90°. Les cotes sont celles du prototype et doivent être vérifiées sur chute.</p>
+        </div>
+
+        <div class="p-5 bg-rose-50 border-l-4 border-rose-500 rounded-xl text-xs text-rose-900 leading-relaxed">
+          <strong>Contrôle avant collage :</strong> posez le plateau sur les quatre appuis, vérifiez l'absence de basculement, mesurez les diagonales et contrôlez la coplanarité avec une règle. Ne collez pas un X qui force : le bois doit rester mécaniquement libre de travailler.
+        </div>
+      </section>
+
+      <!-- Section 2: La Géométrie de la Pièce Maîtresse -->
+      <section class="space-y-4">
+        <h2 class="text-2xl font-black text-slate-900 border-b pb-2" style="border-color: var(--blue); color: var(--deep-sea);">
+          2. Géométrie & Tracé du Pied
+        </h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Pour que la structure fonctionne, les quatre pieds doivent être <strong>absolument identiques</strong>. Un seul écart dimensionnel détruirait l'équilibrage planaire (votre table basse serait bancale et le plateau en verre ne reposerait pas sur ses quatre points d'appui).
+        </p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-7 space-y-4 text-sm text-slate-600">
+            <p>
+              Chaque pied est une forme plate courbe (ou géométrique coupée en angle), d'une épaisseur constante de \( E = 30 \) mm (idéalement du Chêne massif ou du hêtre) et d'une hauteur d'environ \( 400 \) mm.
+            </p>
+            <p><strong>L'anatomie d'un pied comprend :</strong></p>
+            <ul class="list-disc pl-5 space-y-1">
+              <li><strong>Le patin d'appui au sol :</strong> Zone horizontale ou biseautée au sol.</li>
+              <li><strong>Le montant incliné (bras montant) :</strong> Donne la hauteur de la table basse (angle de \( \approx 65^\circ \) avec le sol).</li>
+              <li><strong>Le bras horizontal supérieur :</strong> La zone cruciale qui va s'emboîter avec le pied suivant et supporter le verre.</li>
+            </ul>
+            <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-xl text-xs text-slate-700">
+              <strong style="color: var(--deep-sea);">Calcul de l'angle d'assemblage à mi-bois :</strong>
+              <br>Dans une projection 2D horizontale (vue du dessus), les quatre bras horizontaux se croisent en formant un carré parfait à l'intersection. L'angle d'intersection au niveau de l'assemblage à mi-bois est de exactement <strong>90°</strong> (les pieds sont disposés de manière orthogonale radiale à 90° l'un de l'autre).
+            </div>
+          </div>
+
+          <!-- SVG : Tracé et angles du pied -->
+          <div class="md:col-span-5 bg-slate-50 p-6 rounded-2xl border border-slate-200 flex justify-center">
+            <svg width="240" height="240" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Grid background -->
+              <path d="M0 40H240M0 80H240M0 120H240M0 160H240M0 200H240M40 0V240M80 0V240M120 0V240M160 0V240M200 0V240" stroke="#f1f5f9" stroke-width="1" />
+              
+              <!-- Pied tracé -->
+              <path d="M 40 200 L 120 200 C 130 200, 140 180, 150 150 L 190 70 C 195 50, 185 40, 150 40 L 70 40 C 60 40, 50 50, 45 60 L 40 70 C 35 80, 45 90, 60 90 L 120 90 C 130 90, 135 110, 125 130 L 90 190 C 85 200, 70 200, 40 200" fill="#E2E8F0" stroke="#475569" stroke-width="2" />
+              
+              <!-- Points d'appui et encoche -->
+              <circle cx="165" cy="40" r="4" fill="#3174af" />
+              <text x="180" y="35" fill="#3174af" font-size="8" font-weight="black" text-anchor="middle">APPUI VERRE</text>
+              
+              <circle cx="40" cy="200" r="4" fill="#3174af" />
+              <text x="40" y="215" fill="#3174af" font-size="8" font-weight="black" text-anchor="middle">APPUI SOL</text>
+              
+              <!-- Zone d'encoche mi-bois (inclinée) -->
+              <rect x="100" y="40" width="30" height="25" fill="#ade8eb" fill-opacity="0.8" stroke="#173b64" stroke-width="1.5" stroke-dasharray="2 2" transform="rotate(30, 115, 52)"/>
+              <text x="100" y="80" fill="#173b64" font-size="9" font-weight="black">Zone Mi-Bois (90°)</text>
+              
+              <!-- Annotations d'angle -->
+              <path d="M 120 200 L 190 70" stroke="#3174af" stroke-width="1" stroke-dasharray="3 3"/>
+              <text x="170" y="140" fill="#3174af" font-size="9" font-weight="bold">Angle ~65°</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2b: Plan de débit coté -->
+      <section class="space-y-6">
+        <h2 class="text-2xl font-black text-slate-900 border-b pb-2" style="border-color: var(--blue); color: var(--deep-sea);">
+          2b. Plan de débit : cotes du prototype
+        </h2>
+        <div class="p-5 bg-amber-50 border-l-4 border-amber-500 rounded-xl text-xs text-slate-700 leading-relaxed">
+          <strong>Hypothèses de travail :</strong> plateau de verre de <strong>1200 × 600 × 8 mm</strong>, hauteur finie souhaitée de <strong>400 mm</strong>, bois massif de <strong>30 mm</strong> d'épaisseur. Ces dimensions sont un point de départ, pas une note de calcul : adaptez-les à votre verre et validez la stabilité avant usage.
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="min-w-full text-xs">
+            <thead style="background:var(--mist);color:var(--deep-sea)"><tr><th class="p-3 text-left">Pièce / quantité</th><th class="p-3 text-left">Débit brut</th><th class="p-3 text-left">Cote finie / découpe</th><th class="p-3 text-left">Usinage</th></tr></thead>
+            <tbody class="divide-y divide-slate-200 text-slate-600">
+              <tr><td class="p-3 font-bold text-slate-800">Pieds courbes × 4</td><td class="p-3">510 × 130 × 30 mm</td><td class="p-3">Gabarit fini : 500 × 120 mm ; hauteur après appuis : 392 mm</td><td class="p-3">Copie du profil ; patin inférieur 100 mm ; appui supérieur 120 mm ; rayon extérieur ≥ 40 mm</td></tr>
+              <tr><td class="p-3 font-bold text-slate-800">Encoches réciproques × 4</td><td class="p-3">Dans les pieds finis</td><td class="p-3">Largeur 30,2 mm ; profondeur 15,0 mm ; longueur 60 mm</td><td class="p-3">Fraise droite, 3 passes de 5 mm ; équarrir les deux extrémités au ciseau</td></tr>
+              <tr><td class="p-3 font-bold text-slate-800">Patins de protection × 4</td><td class="p-3">110 × 35 × 5 mm</td><td class="p-3">100 × 30 × 4 mm</td><td class="p-3">Collage sous les pieds ; ne pas réduire la surface d'appui</td></tr>
+              <tr><td class="p-3 font-bold text-slate-800">Taquets de verre × 4</td><td class="p-3">50 × 30 × 10 mm</td><td class="p-3">40 × 20 × 8 mm</td><td class="p-3">Arrondir les angles ; interposer un matériau compatible avec le verre</td></tr>
+              <tr><td class="p-3 font-bold text-slate-800">Gabarit maître × 1</td><td class="p-3">530 × 150 × 12 mm</td><td class="p-3">Profil extérieur 500 × 120 mm</td><td class="p-3">MDF ; chant poncé au grain 120 puis 180 ; aucune ondulation visible</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs text-slate-600">
+          <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <h3 class="font-bold text-slate-900">Ordre exact des découpes</h3>
+            <ol class="list-decimal pl-5 space-y-1">
+              <li>Débiter quatre blanks de 510 × 130 × 30 mm.</li>
+              <li>Découper le gabarit MDF à 2–3 mm du tracé, puis le finir à la ponceuse.</li>
+              <li>Copier le profil sur chaque blank avec la fraise à roulement.</li>
+              <li>Tracer les quatre encoches de 60 × 30 mm depuis la même face de référence.</li>
+              <li>Usiner chaque encoche à 15 mm de profondeur, puis vérifier la largeur réelle du bois avant d'ajuster à 30,2 mm.</li>
+              <li>Découper et poser les patins et taquets uniquement après l'essai à blanc.</li>
+            </ol>
+          </div>
+          <div class="p-5 rounded-xl bg-rose-50 border border-rose-200 space-y-2">
+            <h3 class="font-bold text-rose-900">Cotes à ne pas figer sans mesurer</h3>
+            <p>La largeur d'une encoche doit être basée sur l'épaisseur réelle du bois, pas sur la cote nominale. Mesurez les quatre pieds au pied à coulisse.</p>
+            <p>La hauteur de 400 mm dépend de l'épaisseur du verre, des patins et du niveau réel des appuis. Faites un montage à blanc avant la finition.</p>
+            <p>Les taquets ne remplacent pas un système anti-glissement adapté au verre. Ne posez pas un plateau lourd sur une structure non testée.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+          <!-- Vue de face -->
+          <figure class="rounded-2xl border border-slate-200 bg-white overflow-hidden">
+            <figcaption class="px-5 pt-5 font-bold text-slate-900">Vue de face — largeur 1200 mm</figcaption>
+            <svg class="w-full h-auto p-4" viewBox="0 0 620 390" role="img" aria-label="Vue de face cotée du plateau et des quatre pieds">
+              <defs>
+                <marker id="arrow-front" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#3174af"/></marker>
+              </defs>
+              <rect x="90" y="55" width="440" height="16" rx="3" fill="#abdbed" stroke="#173b64" stroke-width="2"/>
+              <text x="310" y="48" text-anchor="middle" font-size="13" font-weight="bold" fill="#173b64">PLATEAU VERRE : 1200 × 600 × 8 mm</text>
+              <path d="M145 72 L205 315 L230 315 L190 72 Z" fill="#c29168" stroke="#6f432d" stroke-width="2"/>
+              <path d="M475 72 L415 315 L390 315 L430 72 Z" fill="#c29168" stroke="#6f432d" stroke-width="2"/>
+              <rect x="115" y="315" width="125" height="12" rx="3" fill="#6f432d"/>
+              <rect x="380" y="315" width="125" height="12" rx="3" fill="#6f432d"/>
+              <line x1="90" y1="350" x2="530" y2="350" stroke="#3174af" stroke-width="1.5" marker-start="url(#arrow-front)" marker-end="url(#arrow-front)"/>
+              <line x1="90" y1="335" x2="90" y2="365" stroke="#3174af"/><line x1="530" y1="335" x2="530" y2="365" stroke="#3174af"/>
+              <text x="310" y="375" text-anchor="middle" font-size="13" font-weight="bold" fill="#3174af">1200 mm</text>
+              <line x1="62" y1="71" x2="62" y2="315" stroke="#3174af" stroke-width="1.5" marker-start="url(#arrow-front)" marker-end="url(#arrow-front)"/>
+              <line x1="48" y1="71" x2="76" y2="71" stroke="#3174af"/><line x1="48" y1="315" x2="76" y2="315" stroke="#3174af"/>
+              <text x="45" y="205" text-anchor="middle" font-size="12" font-weight="bold" fill="#3174af" transform="rotate(-90 45 205)">392 mm pied</text>
+              <text x="310" y="205" text-anchor="middle" font-size="12" fill="#173b64">Hauteur finie cible : 400 mm avec verre + patins</text>
+              <text x="310" y="305" text-anchor="middle" font-size="11" fill="#6f432d">Pied courbe : largeur d'appui 100 mm</text>
+            </svg>
+          </figure>
+
+          <!-- Vue de côté -->
+          <figure class="rounded-2xl border border-slate-200 bg-white overflow-hidden">
+            <figcaption class="px-5 pt-5 font-bold text-slate-900">Vue de côté — profondeur 600 mm</figcaption>
+            <svg class="w-full h-auto p-4" viewBox="0 0 620 390" role="img" aria-label="Vue de côté cotée du plateau et de l'encoche mi-bois">
+              <defs>
+                <marker id="arrow-side" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#3174af"/></marker>
+              </defs>
+              <rect x="90" y="55" width="440" height="16" rx="3" fill="#abdbed" stroke="#173b64" stroke-width="2"/>
+              <text x="310" y="48" text-anchor="middle" font-size="13" font-weight="bold" fill="#173b64">Épaisseur verre : 8 mm</text>
+              <path d="M155 72 L205 315 L230 315 L190 72 Z" fill="#c29168" stroke="#6f432d" stroke-width="2"/>
+              <path d="M465 72 L415 315 L390 315 L430 72 Z" fill="#c29168" stroke="#6f432d" stroke-width="2"/>
+              <rect x="175" y="135" width="38" height="28" fill="#ade8eb" stroke="#173b64" stroke-width="2" stroke-dasharray="4 3"/>
+              <text x="235" y="145" font-size="11" fill="#173b64">encoche</text>
+              <text x="235" y="160" font-size="11" fill="#173b64">60 × 30 × 15 mm</text>
+              <rect x="115" y="315" width="125" height="12" rx="3" fill="#6f432d"/><rect x="380" y="315" width="125" height="12" rx="3" fill="#6f432d"/>
+              <line x1="90" y1="350" x2="530" y2="350" stroke="#3174af" stroke-width="1.5" marker-start="url(#arrow-side)" marker-end="url(#arrow-side)"/>
+              <line x1="90" y1="335" x2="90" y2="365" stroke="#3174af"/><line x1="530" y1="335" x2="530" y2="365" stroke="#3174af"/>
+              <text x="310" y="375" text-anchor="middle" font-size="13" font-weight="bold" fill="#3174af">600 mm</text>
+              <line x1="175" y1="120" x2="213" y2="120" stroke="#3174af" stroke-width="1.5" marker-start="url(#arrow-side)" marker-end="url(#arrow-side)"/>
+              <text x="194" y="110" text-anchor="middle" font-size="11" font-weight="bold" fill="#3174af">30 mm</text>
+              <text x="310" y="205" text-anchor="middle" font-size="11" fill="#6f432d">Bois massif : épaisseur constante 30 mm</text>
+            </svg>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Section 3: Le Protocole d'Usinage pas à pas -->
+      <section class="space-y-6">
+        <h2 class="text-2xl font-black text-slate-900 border-b pb-2" style="border-color: var(--blue); color: var(--deep-sea);">
+          3. Protocole d'Exécution : De la Planche au Piètement
+        </h2>
+        
+        <div class="space-y-8">
+          <!-- Step A -->
+          <div class="flex gap-4">
+            <div class="flex-shrink-0 flex items-center justify-center w-10 h-10 rounded-full text-white font-bold" style="background-color: var(--deep-sea);">A</div>
+            <div class="space-y-2">
+              <h4 class="font-bold text-slate-900 text-base">La création du Gabarit "Master" (Le moule de précision)</h4>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Utilisez une chute de MDF ou de contreplaqué fin de 10-15 mm. Dessinez le profil parfait du pied. Découpez-le soigneusement à la scie sauteuse (vitesse moyenne, sans mouvement pendulaire pour éviter les éclats). Poncez ensuite manuellement le chant du MDF à la cale à poncer (grain 120 puis 180) pour éliminer toutes les petites bosses de la scie sauteuse. 
+              </p>
+              <p class="text-sm text-emerald-700 font-bold bg-emerald-50 px-3 py-1.5 rounded-lg inline-block">
+                💡 Règle de l'ébéniste : Le chant de votre gabarit doit glisser sous votre doigt comme du velours. S'il y a une ondulation de 0.2 mm, l'affleureuse va la dupliquer sur vos quatre pieds en chêne massif !
+              </p>
+            </div>
+          </div>
+
+          <!-- Step B -->
+          <div class="flex gap-4">
+            <div class="flex-shrink-0 flex items-center justify-center w-10 h-10 rounded-full text-white font-bold" style="background-color: var(--blue);">B</div>
+            <div class="space-y-2">
+              <h4 class="font-bold text-slate-900 text-base">Le détourage grossier du bois massif à la Scie Sauteuse</h4>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Positionnez votre gabarit "Master" sur votre planche de Chêne massif de 30 mm d'épaisseur. Tracez le contour au crayon. Retirez le gabarit. 
+                <br>Équipez votre scie sauteuse d'une lame bois "coupe propre" à denture fine. Découpez le bois en restant impérativement à <strong>2 ou 3 mm de l'extérieur du trait</strong>. 
+              </p>
+              <p class="text-sm text-rose-700 font-bold bg-rose-50 px-3 py-1.5 rounded-lg inline-block">
+                🚨 Erreur classique : Essayer de couper directement sur le trait. La scie sauteuse dévie toujours légèrement sous l'effet du fil du bois dur (la lame plie). En laissant 3 mm, vous confiez la finition exacte à l'affleureuse qui ne dévie jamais.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step C -->
+          <div class="flex gap-4">
+            <div class="flex-shrink-0 flex items-center justify-center w-10 h-10 rounded-full text-white font-bold" style="background-color: var(--blue);">C</div>
+            <div class="space-y-2">
+              <h4 class="font-bold text-slate-900 text-base">L'usinage au Gabarit à l'Affleureuse (Le calibrage)</h4>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Bridez solidement votre gabarit Master sur la première pièce de chêne dégrossie. 
+                <br>Installez une <strong>fraise à copier</strong> (roulement côté tige) sur votre affleureuse. Réglez la hauteur de plongée pour que le roulement à billes roule sur le gabarit en MDF et que les couteaux de la fraise coupent l'épaisseur du chêne.
+                <br>Déplacez l'affleureuse fermement de la <strong>gauche vers la droite</strong> (en opposition) pour araser le chêne. Répétez l'opération pour obtenir 4 pieds rigoureusement identiques au dixième de millimètre près.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step D -->
+          <div class="flex gap-4">
+            <div class="flex-shrink-0 flex items-center justify-center w-10 h-10 rounded-full text-white font-bold" style="background-color: var(--deep-sea);">D</div>
+            <div class="space-y-2">
+              <h4 class="font-bold text-slate-900 text-base">Usinage des Encoches à Mi-Bois (Le nœud de la réciprocité)</h4>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                C'est l'étape de haute précision. Les quatre bras horizontaux doivent s'emboîter les uns sur les autres à 90°.
+              </p>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs mt-2">
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                  <h5 class="font-bold text-slate-800 mb-1">1. Positionnement & Marquage</h5>
+                  <p class="text-slate-600">
+                    Présentez vos 4 pieds dans leur configuration finale tridimensionnelle. Marquez au crayon fin (critérium 0.5 mm) la zone exacte d'intersection de chaque pied sur le suivant.
+                  </p>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                  <h5 class="font-bold text-slate-800 mb-1">2. Réglage de profondeur micrométrique</h5>
+                  <p class="text-slate-600">
+                    Installez une fraise droite de grand diamètre (ex. 12 ou 16 mm) sur l'affleureuse. Réglez la profondeur d'usinage sur <strong>exactement la moitié de l'épaisseur</strong> de votre bois (\( 15.0 \) mm si le bois fait \( 30.0 \) mm). Faites un test sur une chute au préalable !
+                  </p>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                  <h5 class="font-bold text-slate-800 mb-1">3. Usinage au guide parallèle</h5>
+                  <p class="text-slate-600">
+                    Installez un guide perpendiculaire (ou bridez une chute de bois rectiligne à un angle de 90°) pour guider la semelle de l'affleureuse. Réalisez l'encoche en plusieurs passes successives (5 mm de profondeur par passe) pour ne pas fatiguer le moteur de l'affleureuse.
+                  </p>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                  <h5 class="font-bold text-slate-800 mb-1">4. Équarrissage des angles</h5>
+                  <p class="text-slate-600">
+                    La fraise de l'affleureuse étant ronde, le fond de votre encoche aura un angle arrondi. Utilisez un ciseau à bois bien affûté ou limez les angles pour les rendre droits (équarrissage) afin de permettre l'emboîtement de la pièce suivante qui possède des angles carrés.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: L'auto-évaluation et Checklist -->
+      <section class="page-break space-y-4">
+        <h2 class="text-2xl font-black text-slate-900 border-b pb-2" style="border-color: var(--blue); color: var(--deep-sea);">
+          4. Checklist Interactive d'Usinage
+        </h2>
+        <p class="text-sm text-slate-600">
+          Cochez les étapes au fur et à mesure de votre progression dans l'atelier pour garantir la sécurité et la précision de votre réalisation :
+        </p>
+
+        <!-- Checkboxes -->
+        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 space-y-3">
+          <label class="flex items-start gap-3 cursor-pointer text-sm">
+            <input type="checkbox" class="mt-1 h-4 w-4 text-blue-600 rounded border-slate-300 focus:ring-blue-500" />
+            <div>
+              <span class="font-bold text-slate-800">Le gabarit Master en MDF est parfaitement lisse</span>
+              <p class="text-xs text-slate-500">Aucune facette, bosse ou imperfection n'est détectable au toucher sur le chant.</p>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3 cursor-pointer text-sm">
+            <input type="checkbox" class="mt-1 h-4 w-4 text-blue-600 rounded border-slate-300 focus:ring-blue-500" />
+            <div>
+              <span class="font-bold text-slate-800">La coupe à la scie sauteuse laisse bien une marge de 2-3 mm</span>
+              <p class="text-xs text-slate-500">Vous n'avez pas mordu sur la ligne de tracé finale de vos pieds en chêne massif.</p>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3 cursor-pointer text-sm">
+            <input type="checkbox" class="mt-1 h-4 w-4 text-blue-600 rounded border-slate-300 focus:ring-blue-500" />
+            <div>
+              <span class="font-bold text-slate-800">Le gabarit est bridé avec au moins deux serre-joints puissants</span>
+              <p class="text-xs text-slate-500">Impossible de faire bouger le gabarit par rapport au chêne, même en appuyant fort.</p>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3 cursor-pointer text-sm">
+            <input type="checkbox" class="mt-1 h-4 w-4 text-blue-600 rounded border-slate-300 focus:ring-blue-500" />
+            <div>
+              <span class="font-bold text-slate-800">L'affleureuse tourne en opposition (de gauche à droite sur les chants extérieurs)</span>
+              <p class="text-xs text-slate-500">Sécurité maximale : vous contrôlez l'avance et la machine ne risque pas de s'échapper.</p>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3 cursor-pointer text-sm">
+            <input type="checkbox" class="mt-1 h-4 w-4 text-blue-600 rounded border-slate-300 focus:ring-blue-500" />
+            <div>
+              <span class="font-bold text-slate-800">La profondeur d'encoche du mi-bois est mesurée au pied à coulisse</span>
+              <p class="text-xs text-slate-500">Vérification de la formule \( d = H/2 \) avec une tolérance maximale autorisée de \( \pm 0.1 \) mm.</p>
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <!-- Section 5: Interaction & Devoir -->
+      <section class="bg-blue-50/50 p-6 rounded-2xl border border-blue-100 space-y-4">
+        <h3 class="text-lg font-black text-slate-900" style="color: var(--deep-sea);">💬 Des questions ou des doutes avant de couper votre bois ?</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          En tant que tuteur virtuel, je suis là pour lever toutes les zones d'ombre. Vous pouvez me poser des questions sur :
+        </p>
+        <ul class="list-disc pl-5 text-xs text-slate-700 space-y-1">
+          <li><strong>Le choix des fraises :</strong> Quelle marque acheter, diamètre de queue (6mm ou 8mm) compatible avec votre affleureuse.</li>
+          <li><strong>La gestion des angles inclinés :</strong> Comment construire un gabarit de guidage angulaire simple avec deux chutes de bois.</li>
+          <li><strong>Le collage ou l'absence de colle :</strong> Faut-il coller ou laisser la structure purement démontable ? (Astuce : un assemblage réciproque bien serré n'a techniquement pas besoin de colle pour tenir debout sous un plateau de verre !).</li>
+        </ul>
+        <p class="text-xs text-slate-500 italic mt-2">
+          Répondez-moi simplement dans la console pour me dire si cette approche vous convient et si vous voulez des éclaircissements sur l'usinage des mi-bois ou sur un point particulier de la géométrie tridimensionnelle !
+        </p>
+      </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="p-6 bg-slate-50 border-t border-slate-100 flex justify-between items-center text-xs text-slate-500">
+      <div>
+        <span>Cours d'Ébénisterie Moderne — opencode</span>
+      </div>
+      <div>
+        <span class="font-semibold text-slate-700">Leçon #0001 — Fin</span>
+      </div>
+    </footer>
+  </div>
+
+</body>
+</html>
