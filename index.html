@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teaching Workspace — Lessons</title>
+  <style>
+    :root { --deep-sea:#173b64; --blue:#3174af; --mist:#abdbed; --electric-wind:#ade8eb; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:#f6f9fc; color:#173b64; font-family:Inter,system-ui,-apple-system,sans-serif; }
+    header { padding:4rem 1.5rem 3rem; color:white; background:linear-gradient(135deg,var(--deep-sea),var(--blue)); }
+    header > div, main { max-width:1100px; margin:auto; }
+    h1 { margin:.5rem 0; font-size:clamp(2.2rem,6vw,4.5rem); line-height:1; letter-spacing:-.05em; }
+    header p { max-width:650px; margin:1rem 0 0; color:#e5f7fb; line-height:1.6; }
+    main { padding:2rem 1.5rem 4rem; }
+    .workspace { margin:2rem 0 3rem; }
+    .workspace h2 { border-bottom:2px solid var(--blue); padding-bottom:.6rem; margin-bottom:1rem; }
+    .workspace h2 a { color:inherit; text-decoration:none; }
+    .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1rem; }
+    .card { display:flex; flex-direction:column; min-height:190px; padding:1.25rem; background:white; border:1px solid #dbe5ee; border-radius:16px; box-shadow:0 8px 24px #173b6412; }
+    .number { color:var(--blue); font-size:.75rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+    .card h3 { margin:.65rem 0; font-size:1.2rem; }
+    .card p { color:#526579; font-size:.9rem; line-height:1.5; margin:0 0 1rem; }
+    .card a { align-self:flex-start; margin-top:auto; padding:.6rem .8rem; border-radius:8px; color:var(--deep-sea); background:var(--electric-wind); font-size:.85rem; font-weight:800; text-decoration:none; }
+    .card a:hover { background:var(--mist); }
+    footer { padding:1.5rem; color:#60758a; text-align:center; font-size:.8rem; }
+  </style>
+</head>
+<body>
+  <header><div><div style="color:var(--electric-wind);font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase">Teaching workspace</div><h1>Learn by building.</h1><p>A visual library of self-contained lessons covering woodworking, ML systems, supply chain, structures and public policy.</p></div></header>
+  <main>
+    <section class="workspace"><h2><a href="menuiserie-affleureuse/MISSION.md">Menuiserie & affleureuse</a></h2><div class="cards">
+      <article class="card"><span class="number">Leçon 0001</span><h3>Quadripode réciproque architectural</h3><p>Concevoir un piètement sans vis ni clous, avec vues 3D, cotes et option des deux X croisés à mi-bois.</p><a href="menuiserie-affleureuse/lessons/0001-tripode-reciproque-table-basse.html">Ouvrir la leçon →</a></article>
+      <article class="card"><span class="number">Leçon 0002</span><h3>Rénovation de porte</h3><p>Décapant chimique, meuleuse, ponceuse et rôle de l'affleureuse pour les paumelles.</p><a href="menuiserie-affleureuse/lessons/0002-renovation-porte-affleureuse.html">Ouvrir la leçon →</a></article>
+      <article class="card"><span class="number">Leçon 0003</span><h3>Tenon et mortaise</h3><p>Usiner un assemblage bois-bois précis avec gabarit, affleureuse et contrôle sur chute.</p><a href="menuiserie-affleureuse/lessons/0003-tenon-mortaise-affleureuse.html">Ouvrir la leçon →</a></article>
+    </div></section>
+
+    <section class="workspace"><h2>MLflow</h2><div class="cards">
+      <article class="card"><span class="number">Leçon 0001</span><h3>Production run contract</h3><p>Define a reliable contract for production MLflow runs.</p><a href="mlflow/lessons/0001-mlflow-production-run-contract.html">Open lesson →</a></article>
+      <article class="card"><span class="number">Leçon 0002</span><h3>PyFunc and registry abstraction</h3><p>Understand model serving abstractions and registry boundaries.</p><a href="mlflow/lessons/0002-mlflow-pyfunc-and-registry-abstraction.html">Open lesson →</a></article>
+      <article class="card"><span class="number">Leçon 0003</span><h3>Models from code for production</h3><p>Move MLflow models from experimentation toward production.</p><a href="mlflow/lessons/0003-mlflow-models-from-code-for-production.html">Open lesson →</a></article>
+    </div></section>
+
+    <section class="workspace"><h2>Charpente & bâtiment</h2><div class="cards">
+      <article class="card"><span class="number">Leçon 0001</span><h3>Structure de charpente</h3><p>Lire les contraintes d'une charpente au dernier étage.</p><a href="charpente-batiment/lessons/0001-structure-charpente-contraintes-dernier-etage.html">Ouvrir la leçon →</a></article>
+      <article class="card"><span class="number">Leçon 0002</span><h3>Calcul structurel concret</h3><p>Étudier concrètement un mur de cinq mètres.</p><a href="charpente-batiment/lessons/0002-calcul-structurel-concret-mur-5m.html">Ouvrir la leçon →</a></article>
+    </div></section>
+
+    <section class="workspace"><h2>Supply chain</h2><div class="cards">
+      <article class="card"><span class="number">Leçon 0001</span><h3>Classical safety stock</h3><p>Derive the classical safety stock formula.</p><a href="supply-chain/lessons/0001-safety-stock-classical-formula.html">Open lesson →</a></article>
+      <article class="card"><span class="number">Leçon 0002</span><h3>Poisson safety stock limitations</h3><p>Understand where Poisson assumptions break down.</p><a href="supply-chain/lessons/0002-poisson-safety-stock-limitations.html">Open lesson →</a></article>
+    </div></section>
+
+    <section class="workspace"><h2>Autres domaines</h2><div class="cards">
+      <article class="card"><span class="number">Dispatch forecasting · 0001</span><h3>Warehouse workload modeling</h3><a href="dispatch-forecasting/lessons/0001-warehouse-workload-modeling.html">Open lesson →</a></article>
+      <article class="card"><span class="number">Dispatch forecasting · 0002</span><h3>Orders forecasting</h3><a href="dispatch-forecasting/lessons/0002-deep-dive-orders-forecasting.html">Open lesson →</a></article>
+      <article class="card"><span class="number">France retraites · 0001</span><h3>Indicateurs démographiques</h3><a href="france-retraites/lessons/0001-indicateurs-demographiques-retraites.html">Ouvrir la leçon →</a></article>
+    </div></section>
+  </main>
+  <footer>Static teaching library · GitHub Pages compatible</footer>
+</body>
+</html>
